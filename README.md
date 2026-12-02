@@ -49,7 +49,7 @@ If the persona sources change, also run `python scripts/build_venn_svg.py .` and
 
 ## Deployment
 
-GitHub Pages serves the repository root at https://personalayer.github.io/ only if the repository is named `personalayer.github.io` and belongs to the PersonaLayer organisation. The canonical, Open Graph, JSON-LD, sitemap and robots URLs and the root-relative links in `404.html` assume this address. From a repository with any other name, the site is served at `https://personalayer.github.io/<repository>/`, so those URLs and the `href` and `src` values in `404.html` must then include the repository name. `.nojekyll` turns off Jekyll processing. Working material such as drafts and QA reports is kept outside this folder, so copying or uploading the whole folder deploys only the site. `.gitignore` also excludes `_brief/`, `_drafts/` and `_qa/` in case such folders are created here again.
+GitHub Pages serves this repository (PersonaLayer/PersonaLayer.github.io) at https://personalayer.org/. The `CNAME` file holds the custom domain, and https://personalayer.github.io/ and www.personalayer.org forward to it. The domain's DNS has four `A` and four `AAAA` records for GitHub Pages on the apex and a `CNAME` record from `www` to `personalayer.github.io`. The canonical, Open Graph, JSON-LD, sitemap and robots URLs use https://personalayer.org/, and the links in `404.html` are root-relative, so the site must be served from the root of a domain. `.nojekyll` turns off Jekyll processing. Working material such as drafts and QA reports is kept outside this folder, so copying or uploading the whole folder deploys only the site. `.gitignore` also excludes `_brief/`, `_drafts/` and `_qa/` in case such folders are created here again.
 
 ## Licence
 

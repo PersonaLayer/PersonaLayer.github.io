@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://personalayer.github.io/sitemap.xml
+Sitemap: https://personalayer.org/sitemap.xml
