@@ -57,6 +57,8 @@ GitHub Pages serves this repository (PersonaLayer/PersonaLayer.github.io) at htt
 
 Every page has its own title, description, canonical URL and Open Graph tags. Structured data (JSON-LD) is in the `<head>` of three pages: `index.html` describes the website, the two tools, the authors (with their ORCID iDs) and the dissertation, and `personas.html` and `study.html` describe the persona list and the benchmark results as datasets for Google Dataset Search. Keep their wording and numbers in step with the page text and the data statements above. `sitemap.xml` lists the five pages; update its `lastmod` dates when pages change.
 
+The site is verified in Google Search Console and Bing Webmaster Tools by the `google-site-verification` and `msvalidate.01` meta tags in the `<head>` of `index.html`. Keep both tags there, or the verification lapses.
+
 `llms.txt` restates the main facts for AI assistants and AI search tools, so it follows the same rule: every statement and number must also be on the pages. `robots.txt` allows all crawlers, including AI crawlers such as GPTBot, OAI-SearchBot, ClaudeBot and PerplexityBot. After changing pages, notify Bing and the other IndexNow search engines by opening this address, with the changed page in `url`:
 
 ```
