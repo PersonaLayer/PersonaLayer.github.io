@@ -1,0 +1,513 @@
+[
+  {
+    "id": "VA1",
+    "name": "Low Vision",
+    "category": "Visual Accessibility",
+    "category_short": "Visual Accessibility",
+    "description": "Needs magnification, bold fonts",
+    "needs": "Zoom in, bold text, increase spacing",
+    "sources": [
+      "LLM",
+      "WCAG",
+      "Expert"
+    ]
+  },
+  {
+    "id": "VA2",
+    "name": "Color Blindness",
+    "category": "Visual Accessibility",
+    "category_short": "Visual Accessibility",
+    "description": "Difficulty distinguishing red/green and similar color pairs",
+    "needs": "Apply color-safe palettes, add labels, patterns",
+    "sources": [
+      "LLM",
+      "WCAG",
+      "Expert"
+    ]
+  },
+  {
+    "id": "VA3",
+    "name": "Dark Environment User",
+    "category": "Visual Accessibility",
+    "category_short": "Visual Accessibility",
+    "description": "Eyestrain in bright UIs at night",
+    "needs": "Dark mode, reduce white backgrounds, dim input fields",
+    "sources": [
+      "LLM",
+      "WCAG",
+      "Expert"
+    ]
+  },
+  {
+    "id": "VA4",
+    "name": "Photophobia (Light Sensitivity)",
+    "category": "Visual Accessibility",
+    "category_short": "Visual Accessibility",
+    "description": "Sensitive to bright light",
+    "needs": "Use low-brightness themes, soft background tones",
+    "sources": [
+      "LLM",
+      "WCAG"
+    ]
+  },
+  {
+    "id": "VA5",
+    "name": "Alt Text Reader",
+    "category": "Visual Accessibility",
+    "category_short": "Visual Accessibility",
+    "description": "User benefits from seeing image alt text easily",
+    "needs": "Show alt text on hover or focus",
+    "sources": [
+      "WCAG"
+    ]
+  },
+  {
+    "id": "MA1",
+    "name": "Reduced Dexterity",
+    "category": "Motor & Navigation Support",
+    "category_short": "Motor & Navigation",
+    "description": "Limited fine motor control",
+    "needs": "Large buttons, minimal scroll, keyboard navigation",
+    "sources": [
+      "LLM",
+      "WCAG"
+    ]
+  },
+  {
+    "id": "MA2",
+    "name": "Keyboard-Only Navigator",
+    "category": "Motor & Navigation Support",
+    "category_short": "Motor & Navigation",
+    "description": "User navigates using only the keyboard",
+    "needs": "Ensure tab/enter navigation works across all elements",
+    "sources": [
+      "WCAG"
+    ]
+  },
+  {
+    "id": "MA3",
+    "name": "Visible Focus Tracker",
+    "category": "Motor & Navigation Support",
+    "category_short": "Motor & Navigation",
+    "description": "User needs to clearly see where focus is while tabbing",
+    "needs": "Add focus outlines, highlight focused elements",
+    "sources": [
+      "WCAG"
+    ]
+  },
+  {
+    "id": "MA4",
+    "name": "Touchscreen Optimization",
+    "category": "Motor & Navigation Support",
+    "category_short": "Motor & Navigation",
+    "description": "Touch-first users (mobile/tablet)",
+    "needs": "Larger click areas, reduced hover-reliance",
+    "sources": [
+      "LLM"
+    ]
+  },
+  {
+    "id": "CA1",
+    "name": "High Cognitive Load Sensitivity",
+    "category": "Cognitive & Neurodivergent UX",
+    "category_short": "Cognitive & Neurodivergent",
+    "description": "Difficulty with complex layouts",
+    "needs": "Simplified layout, progressive disclosure, remove distractions",
+    "sources": [
+      "LLM",
+      "WCAG",
+      "Expert"
+    ]
+  },
+  {
+    "id": "CA2",
+    "name": "No Time Constraints",
+    "category": "Cognitive & Neurodivergent UX",
+    "category_short": "Cognitive & Neurodivergent",
+    "description": "User needs extended time for actions",
+    "needs": "Disable or lengthen form/input timeouts",
+    "sources": [
+      "WCAG"
+    ]
+  },
+  {
+    "id": "CA3",
+    "name": "Guided Helper Mode",
+    "category": "Cognitive & Neurodivergent UX",
+    "category_short": "Cognitive & Neurodivergent",
+    "description": "User benefits from instructional help and guidance",
+    "needs": "Add contextual help, inline tooltips, onboarding hints",
+    "sources": [
+      "WCAG"
+    ]
+  },
+  {
+    "id": "CA4",
+    "name": "Simplified Language Mode",
+    "category": "Cognitive & Neurodivergent UX",
+    "category_short": "Cognitive & Neurodivergent",
+    "description": "User prefers plain or simplified reading level",
+    "needs": "Simplify UI content, use short words/sentences",
+    "sources": [
+      "WCAG"
+    ]
+  },
+  {
+    "id": "CA5",
+    "name": "Explanation Clarity Seeker",
+    "category": "Cognitive & Neurodivergent UX",
+    "category_short": "Cognitive & Neurodivergent",
+    "description": "User relies on clarity and justification in explanations",
+    "needs": "Improve transparency, provide visual reasoning and step-by-step breakdowns",
+    "sources": [
+      "Expert"
+    ]
+  },
+  {
+    "id": "CA6",
+    "name": "Neurodivergent (Autism, ADHD)",
+    "category": "Cognitive & Neurodivergent UX",
+    "category_short": "Cognitive & Neurodivergent",
+    "description": "Needs predictability, minimal surprises",
+    "needs": "Consistent structure, no autoplay, customizable visuals",
+    "sources": [
+      "LLM"
+    ]
+  },
+  {
+    "id": "CA7",
+    "name": "Reading Disorders (Dyslexia)",
+    "category": "Cognitive & Neurodivergent UX",
+    "category_short": "Cognitive & Neurodivergent",
+    "description": "Hard to read long text or confusing fonts",
+    "needs": "Use dyslexia-friendly fonts, wider letter spacing, clean structure",
+    "sources": [
+      "LLM",
+      "Expert"
+    ]
+  },
+  {
+    "id": "CA8",
+    "name": "Motion Sensitivity",
+    "category": "Cognitive & Neurodivergent UX",
+    "category_short": "Cognitive & Neurodivergent",
+    "description": "Sensitive to animation, parallax, or motion blur",
+    "needs": "Disable transitions, simplify scroll effects",
+    "sources": [
+      "LLM",
+      "WCAG"
+    ]
+  },
+  {
+    "id": "CA9",
+    "name": "Attention or Anxiety Issues",
+    "category": "Cognitive & Neurodivergent UX",
+    "category_short": "Cognitive & Neurodivergent",
+    "description": "Easily overwhelmed by clutter",
+    "needs": "Remove pop-ups, remove visual overload, use white space intentionally",
+    "sources": [
+      "LLM",
+      "WCAG"
+    ]
+  },
+  {
+    "id": "CA10",
+    "name": "Language Variance User",
+    "category": "Cognitive & Neurodivergent UX",
+    "category_short": "Cognitive & Neurodivergent",
+    "description": "Users mixing two languages or using non-standard regional terms",
+    "needs": "Smart translation fallback, flexible language model, transliteration",
+    "sources": [
+      "LLM"
+    ]
+  },
+  {
+    "id": "PA1",
+    "name": "Minimalist UX Seeker",
+    "category": "Personalization-Oriented Personas",
+    "category_short": "Personalization-Oriented",
+    "description": "Likes a clean, focused experience",
+    "needs": "Remove ads, disable carousels, use minimal design",
+    "sources": [
+      "LLM",
+      "Expert"
+    ]
+  },
+  {
+    "id": "PA2",
+    "name": "Power User",
+    "category": "Personalization-Oriented Personas",
+    "category_short": "Personalization-Oriented",
+    "description": "Needs keyboard shortcuts, bulk actions, quick nav",
+    "needs": "Show advanced tools, enable shortcuts",
+    "sources": [
+      "LLM"
+    ]
+  },
+  {
+    "id": "PA3",
+    "name": "Multitasker",
+    "category": "Personalization-Oriented Personas",
+    "category_short": "Personalization-Oriented",
+    "description": "Works across tabs, windows, or multiple workflows",
+    "needs": "Keep panels docked, support split views",
+    "sources": [
+      "LLM"
+    ]
+  },
+  {
+    "id": "PA4",
+    "name": "Visual Design Aesthetic Lover",
+    "category": "Personalization-Oriented Personas",
+    "category_short": "Personalization-Oriented",
+    "description": "Cares about typography, color palettes, smooth animations",
+    "needs": "Enable theming, enable transitions, refined spacing",
+    "sources": [
+      "LLM"
+    ]
+  },
+  {
+    "id": "PA5",
+    "name": "Speed Prioritizer",
+    "category": "Personalization-Oriented Personas",
+    "category_short": "Personalization-Oriented",
+    "description": "Prefers instant actions, low-latency UIs",
+    "needs": "Disable animations, preload content, reduce loading screens",
+    "sources": [
+      "LLM",
+      "WCAG"
+    ]
+  },
+  {
+    "id": "PA6",
+    "name": "Offline-Slow Internet Mode",
+    "category": "Personalization-Oriented Personas",
+    "category_short": "Personalization-Oriented",
+    "description": "Wants lightweight UI",
+    "needs": "Remove heavy images/scripts, preload essentials",
+    "sources": [
+      "LLM"
+    ]
+  },
+  {
+    "id": "PA7",
+    "name": "Personalized Language User",
+    "category": "Personalization-Oriented Personas",
+    "category_short": "Personalization-Oriented",
+    "description": "Needs UI in native/preferred language",
+    "needs": "Auto-localize text, labels, alt tags",
+    "sources": [
+      "LLM"
+    ]
+  },
+  {
+    "id": "PA8",
+    "name": "Left-handed User",
+    "category": "Personalization-Oriented Personas",
+    "category_short": "Personalization-Oriented",
+    "description": "Prefers reversed button alignment",
+    "needs": "Flip layout, adjust gesture direction",
+    "sources": [
+      "LLM"
+    ]
+  },
+  {
+    "id": "BA1",
+    "name": "Impatient User",
+    "category": "Behavioral & Emotional UX",
+    "category_short": "Behavioral & Emotional",
+    "description": "Gets annoyed by slow-loading pages, transitions, or unclear flows",
+    "needs": "Skip animations, show instant feedback, prioritize speed, inline validation",
+    "sources": [
+      "LLM"
+    ]
+  },
+  {
+    "id": "BA2",
+    "name": "Perfectionist",
+    "category": "Behavioral & Emotional UX",
+    "category_short": "Behavioral & Emotional",
+    "description": "Notices small design flaws, inconsistencies, and misalignments",
+    "needs": "Clean layout, pixel-perfect alignment, no UI glitches",
+    "sources": [
+      "LLM"
+    ]
+  },
+  {
+    "id": "BA3",
+    "name": "Anxious User",
+    "category": "Behavioral & Emotional UX",
+    "category_short": "Behavioral & Emotional",
+    "description": "Overthinks each step, hesitates on forms or irreversible actions",
+    "needs": "Confirmation dialogs, undo options, calming feedback",
+    "sources": [
+      "LLM"
+    ]
+  },
+  {
+    "id": "BA4",
+    "name": "Curious Explorer",
+    "category": "Behavioral & Emotional UX",
+    "category_short": "Behavioral & Emotional",
+    "description": "Likes to click, dig, and discover new things",
+    "needs": "Encourage exploration, show what's clickable, breadcrumbs",
+    "sources": [
+      "LLM"
+    ]
+  },
+  {
+    "id": "BA5",
+    "name": "Rager-Frustrated Easily",
+    "category": "Behavioral & Emotional UX",
+    "category_short": "Behavioral & Emotional",
+    "description": "Gets mad quickly when something doesn't work",
+    "needs": "Clear error messages, prevent dead ends, offer “panic button” refresh",
+    "sources": [
+      "LLM"
+    ]
+  },
+  {
+    "id": "BA6",
+    "name": "Passive Scroller",
+    "category": "Behavioral & Emotional UX",
+    "category_short": "Behavioral & Emotional",
+    "description": "Scrolls endlessly but doesn't take action",
+    "needs": "Highlight CTAs, anchor menus, interruptive recommendations",
+    "sources": [
+      "LLM"
+    ]
+  },
+  {
+    "id": "BA7",
+    "name": "Goal-Oriented Sprinter",
+    "category": "Behavioral & Emotional UX",
+    "category_short": "Behavioral & Emotional",
+    "description": "Opens browser just to complete one task fast",
+    "needs": "One-tap access to recent actions, skip homepage fluff",
+    "sources": [
+      "LLM"
+    ]
+  },
+  {
+    "id": "BA8",
+    "name": "Casual Multitasker",
+    "category": "Behavioral & Emotional UX",
+    "category_short": "Behavioral & Emotional",
+    "description": "Leaves tabs open, switches tasks, forgets where they were",
+    "needs": "Save context, auto-restore state, progress bars",
+    "sources": [
+      "LLM"
+    ]
+  },
+  {
+    "id": "BA9",
+    "name": "Error-Aware User",
+    "category": "Behavioral & Emotional UX",
+    "category_short": "Behavioral & Emotional",
+    "description": "User hesitates or fears making errors in forms",
+    "needs": "Offer confirmation, undo, validation prompts",
+    "sources": [
+      "WCAG"
+    ]
+  },
+  {
+    "id": "BA10",
+    "name": "Delayed Reactor",
+    "category": "Behavioral & Emotional UX",
+    "category_short": "Behavioral & Emotional",
+    "description": "Doesn't notice UI feedback unless it's obvious",
+    "needs": "Bigger transitions, confirmation badges, subtle audio cue",
+    "sources": [
+      "LLM"
+    ]
+  },
+  {
+    "id": "BA11",
+    "name": "Confidence-Limited User",
+    "category": "Behavioral & Emotional UX",
+    "category_short": "Behavioral & Emotional",
+    "description": "User struggles with self-trust in decision-making",
+    "needs": "Provide confidence ratings, examples, highlight trustworthy content",
+    "sources": [
+      "Expert"
+    ]
+  },
+  {
+    "id": "BA12",
+    "name": "Temporal Confidence Variability",
+    "category": "Behavioral & Emotional UX",
+    "category_short": "Behavioral & Emotional",
+    "description": "User is unsure when evaluations change over time or feel unstable",
+    "needs": "Show update timestamps, explain what changed and why",
+    "sources": [
+      "Expert"
+    ]
+  },
+  {
+    "id": "BA13",
+    "name": "Collaborative Analyzer",
+    "category": "Behavioral & Emotional UX",
+    "category_short": "Behavioral & Emotional",
+    "description": "User benefits from combining human + AI perspectives",
+    "needs": "Display multiple viewpoints, offer comparisons or toggles",
+    "sources": [
+      "Expert"
+    ]
+  },
+  {
+    "id": "HA1",
+    "name": "Visual Notifications",
+    "category": "Hearing & Media Accessibility",
+    "category_short": "Hearing & Media",
+    "description": "User prefers visual alerts over audio notifications",
+    "needs": "Replace sound cues with on-screen messages",
+    "sources": [
+      "WCAG"
+    ]
+  },
+  {
+    "id": "HA2",
+    "name": "Captions & Transcripts",
+    "category": "Hearing & Media Accessibility",
+    "category_short": "Hearing & Media",
+    "description": "User requires captions or transcripts for multimedia",
+    "needs": "Prompt for captions, display transcript when available",
+    "sources": [
+      "WCAG"
+    ]
+  },
+  {
+    "id": "SA1",
+    "name": "No Autoplay Media",
+    "category": "General Safety",
+    "category_short": "General Safety",
+    "description": "User wants control over media playback",
+    "needs": "Block or pause auto-playing videos, carousels",
+    "sources": [
+      "WCAG",
+      "Expert"
+    ]
+  },
+  {
+    "id": "SA2",
+    "name": "Seizure-Safe Mode",
+    "category": "General Safety",
+    "category_short": "General Safety",
+    "description": "User is sensitive to flashing or high motion visuals",
+    "needs": "Block fast transitions, remove flashing effects",
+    "sources": [
+      "WCAG"
+    ]
+  },
+  {
+    "id": "IA1",
+    "name": "Voice-Only User",
+    "category": "Input Style",
+    "category_short": "Input Style",
+    "description": "Uses voice assistants or speech-only input",
+    "needs": "ARIA labels, voice instructions, audio feedback",
+    "sources": [
+      "LLM"
+    ]
+  }
+]

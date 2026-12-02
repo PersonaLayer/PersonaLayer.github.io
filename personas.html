@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The 45 UX personas | PersonaLayer</title>
+<meta name="description" content="An open taxonomy of 45 UX personas in eight categories, built from a language model, WCAG 2.2 and feedback from UX professionals, with the needs and recommended actions of each persona.">
+<link rel="canonical" href="https://personalayer.github.io/personas.html">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11151b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PersonaLayer">
+<meta property="og:title" content="The 45 UX personas | PersonaLayer">
+<meta property="og:description" content="An open taxonomy of 45 UX personas in eight categories, each with a user context, key needs and recommended actions, used as structured input for AI-generated interface adaptations.">
+<meta property="og:url" content="https://personalayer.github.io/personas.html">
+<meta property="og:image" content="https://personalayer.github.io/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PersonaLayer: adapting live web interfaces to UX personas with large language models. 45 personas, 270 adaptation scenarios, 1,620 blinded expert ratings.">
+<meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.classList.add('js');</script>
+<script src="assets/js/main.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="m-bg" width="32" height="32" rx="7"/><rect class="m-bar" x="6" y="7" width="15" height="5" rx="1.5" opacity=".6"/><rect class="m-bar" x="8.5" y="13.5" width="15" height="5" rx="1.5" opacity=".8"/><rect class="m-bar" x="11" y="20" width="15" height="5" rx="1.5"/></svg>
+      <span>PersonaLayer</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"><span class="nav-toggle-icon" aria-hidden="true"></span>Menu</button>
+    <nav id="primary-nav" class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="personas.html" aria-current="page">Personas</a></li>
+        <li><a href="study.html">Study</a></li>
+        <li><a href="tools.html">Tools</a></li>
+        <li><a href="about.html">About &amp; cite</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <div class="page-head">
+    <div class="wrap">
+      <h1>The 45 UX personas</h1>
+      <p class="lead">The 45 UX personas form an open, reusable taxonomy in eight categories, covering perceptual, cognitive, motor, behavioural and situational needs. Each persona specifies a user context, key personalization needs and recommended implementation actions. In PersonaLayer the persona is also a structured input. A language model reads it and generates CSS and JavaScript adaptations for the page. In the study, the persona being adapted explained more of the variation in expert ratings than the choice of model.</p>
+    </div>
+  </div>
+
+  <section class="section" id="persona-explorer">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="browse-title">Browse the personas</h2>
+        <p>Every persona is listed with its description, recommended actions and sources, grouped into eight categories. Search by name, need or recommended action, or show one category at a time.</p>
+      </div>
+
+      <div class="note">
+        <p>Persona names such as <span class="nowrap">Seizure-Safe Mode</span> are working labels for adaptation goals, not safety features or guarantees.</p>
+      </div>
+
+      <noscript>
+        <div class="note">
+          <p>Search and filters need JavaScript. All 45 personas are listed below, grouped by category. The underlying data is also available as a <a href="data/personas.csv" type="text/csv" download>CSV file</a>.</p>
+        </div>
+      </noscript>
+
+      <div class="explorer-controls" data-explorer-controls>
+        <div class="field">
+          <label for="persona-search">Search personas</label>
+          <p class="hint" id="persona-search-hint">Searches names, descriptions and recommended actions, for example &ldquo;animation&rdquo; or &ldquo;keyboard&rdquo;.</p>
+          <input type="search" id="persona-search" name="q" aria-describedby="persona-search-hint" autocomplete="off" spellcheck="false">
+        </div>
+        <div role="group" aria-labelledby="filter-label">
+          <p class="group-label" id="filter-label">Show category</p>
+          <ul class="filter-list">
+<!-- FILTERS:START -->
+            <li><button type="button" class="filter-btn" data-category="all" data-name="all categories" aria-pressed="true">All <span class="count">45<span class="visually-hidden"> personas</span></span></button></li>
+            <li><button type="button" class="filter-btn" data-category="VA" data-name="Visual Accessibility" aria-pressed="false">Visual Accessibility <span class="count">5<span class="visually-hidden"> personas</span></span></button></li>
+            <li><button type="button" class="filter-btn" data-category="MA" data-name="Motor &amp; Navigation Support" aria-pressed="false">Motor &amp; Navigation <span class="count">4<span class="visually-hidden"> personas</span></span></button></li>
+            <li><button type="button" class="filter-btn" data-category="CA" data-name="Cognitive &amp; Neurodivergent UX" aria-pressed="false">Cognitive &amp; Neurodivergent <span class="count">10<span class="visually-hidden"> personas</span></span></button></li>
+            <li><button type="button" class="filter-btn" data-category="PA" data-name="Personalization-Oriented Personas" aria-pressed="false">Personalization-Oriented <span class="count">8<span class="visually-hidden"> personas</span></span></button></li>
+            <li><button type="button" class="filter-btn" data-category="BA" data-name="Behavioral &amp; Emotional UX" aria-pressed="false">Behavioral &amp; Emotional <span class="count">13<span class="visually-hidden"> personas</span></span></button></li>
+            <li><button type="button" class="filter-btn" data-category="HA" data-name="Hearing &amp; Media Accessibility" aria-pressed="false">Hearing &amp; Media <span class="count">2<span class="visually-hidden"> personas</span></span></button></li>
+            <li><button type="button" class="filter-btn" data-category="SA" data-name="General Safety" aria-pressed="false">General Safety <span class="count">2<span class="visually-hidden"> personas</span></span></button></li>
+            <li><button type="button" class="filter-btn" data-category="IA" data-name="Input Style" aria-pressed="false">Input Style <span class="count">1<span class="visually-hidden"> persona</span></span></button></li>
+<!-- FILTERS:END -->
+          </ul>
+        </div>
+        <div class="result-bar">
+          <p class="result-count" id="persona-count" role="status" aria-live="polite" aria-atomic="true">Showing all 45 personas.</p>
+          <button type="button" class="btn btn-small" id="persona-reset" hidden>Clear search and category</button>
+        </div>
+      </div>
+
+      <div class="empty-state" id="persona-empty" hidden>
+        <p>No persona matches this search in the selected category. Try a shorter word, or clear the search to see all 45 personas.</p>
+        <p><button type="button" class="btn btn-small" id="persona-empty-reset">Clear search and category</button></p>
+      </div>
+
+      <div id="persona-results">
+<!-- PERSONAS:START -->
+        <section class="persona-group" id="cat-va">
+          <h3 id="cat-va-title" data-name="Visual Accessibility">Visual Accessibility <span class="group-meta">VA, 5 personas</span></h3>
+          <ul class="persona-grid">
+            <li class="persona" id="persona-va1" data-id="VA1" data-category="VA">
+              <h4><span class="persona-id">VA1</span> <span class="persona-title">Low Vision</span></h4>
+              <p class="persona-desc">Needs magnification, bold fonts</p>
+              <p class="persona-needs"><span class="label">Recommended actions:</span> <span class="persona-needs-text">Zoom in, bold text, increase spacing</span></p>
+              <p class="persona-sources"><span class="label">Sources:</span> LLM-generated, WCAG 2.2, expert feedback</p>
+            </li>
+            <li class="persona" id="persona-va2" data-id="VA2" data-category="VA">
+              <h4><span class="persona-id">VA2</span> <span class="persona-title">Color Blindness</span></h4>
+              <p class="persona-desc">Difficulty distinguishing red/green and similar color pairs</p>
+              <p class="persona-needs"><span class="label">Recommended actions:</span> <span class="persona-needs-text">Apply color-safe palettes, add labels, patterns</span></p>
+              <p class="persona-sources"><span class="label">Sources:</span> LLM-generated, WCAG 2.2, expert feedback</p>
+            </li>
+            <li class="persona" id="persona-va3" data-id="VA3" data-category="VA">
+              <h4><span class="persona-id">VA3</span> <span class="persona-title">Dark Environment User</span></h4>
+              <p class="persona-desc">Eyestrain in bright UIs at night</p>
+              <p class="persona-needs"><span class="label">Recommended actions:</span> <span class="persona-needs-text">Dark mode, reduce white backgrounds, dim input fields</span></p>
+              <p class="persona-sources"><span class="label">Sources:</span> LLM-generated, WCAG 2.2, expert feedback</p>
+            </li>
+            <li class="persona" id="persona-va4" data-id="VA4" data-category="VA">
+              <h4><span class="persona-id">VA4</span> <span class="persona-title">Photophobia (Light Sensitivity)</span></h4>
+              <p class="persona-desc">Sensitive to bright light</p>
+              <p class="persona-needs"><span class="label">Recommended actions:</span> <span class="persona-needs-text">Use low-brightness themes, soft background tones</span></p>
+              <p class="persona-sources"><span class="label">Sources:</span> LLM-generated, WCAG 2.2</p>
+            </li>
+            <li class="persona" id="persona-va5" data-id="VA5" data-category="VA">
+              <h4><span class="persona-id">VA5</span> <span class="persona-title">Alt Text Reader</span></h4>
+              <p class="persona-desc">User benefits from seeing image alt text easily</p>
+              <p class="persona-needs"><span class="label">Recommended actions:</span> <span class="persona-needs-text">Show alt text on hover or focus</span></p>
+              <p class="persona-sources"><span class="label">Sources:</span> WCAG 2.2</p>
+            </li>
+          </ul>
+        </section>
+        <section class="persona-group" id="cat-ma">
+          <h3 id="cat-ma-title" data-name="Motor &amp; Navigation Support">Motor &amp; Navigation Support <span class="group-meta">MA, 4 personas</span></h3>
+          <ul class="persona-grid">
+            <li class="persona" id="persona-ma1" data-id="MA1" data-category="MA">
+              <h4><span class="persona-id">MA1</span> <span class="persona-title">Reduced Dexterity</span></h4>
+              <p class="persona-desc">Limited fine motor control</p>
+              <p class="persona-needs"><span class="label">Recommended actions:</span> <span class="persona-needs-text">Large buttons, minimal scroll, keyboard navigation</span></p>
+              <p class="persona-sources"><span class="label">Sources:</span> LLM-generated, WCAG 2.2</p>
+            </li>
+            <li class="persona" id="persona-ma2" data-id="MA2" data-category="MA">
+              <h4><span class="persona-id">MA2</span> <span class="persona-title">Keyboard-Only Navigator</span></h4>
+              <p class="persona-desc">User navigates using only the keyboard</p>
+              <p class="persona-needs"><span class="label">Recommended actions:</span> <span class="persona-needs-text">Ensure tab/enter navigation works across all elements</span></p>
+              <p class="persona-sources"><span class="label">Sources:</span> WCAG 2.2</p>
+            </li>
+            <li class="persona" id="persona-ma3" data-id="MA3" data-category="MA">
+              <h4><span class="persona-id">MA3</span> <span class="persona-title">Visible Focus Tracker</span></h4>
+              <p class="persona-desc">User needs to clearly see where focus is while tabbing</p>
+              <p class="persona-needs"><span class="label">Recommended actions:</span> <span class="persona-needs-text">Add focus outlines, highlight focused elements</span></p>
+              <p class="persona-sources"><span class="label">Sources:</span> WCAG 2.2</p>
+            </li>
+            <li class="persona" id="persona-ma4" data-id="MA4" data-category="MA">
+              <h4><span class="persona-id">MA4</span> <span class="persona-title">Touchscreen Optimization</span></h4>
+              <p class="persona-desc">Touch-first users (mobile/tablet)</p>
+              <p class="persona-needs"><span class="label">Recommended actions:</span> <span class="persona-needs-text">Larger click areas, reduced hover-reliance</span></p>
+              <p class="persona-sources"><span class="label">Sources:</span> LLM-generated</p>
+            </li>
+          </ul>
+        </section>
+        <section class="persona-group" id="cat-ca">
+          <h3 id="cat-ca-title" data-name="Cognitive &amp; Neurodivergent UX">Cognitive &amp; Neurodivergent UX <span class="group-meta">CA, 10 personas</span></h3>
+          <ul class="persona-grid">
+            <li class="persona" id="persona-ca1" data-id="CA1" data-category="CA">
+              <h4><span class="persona-id">CA1</span> <span class="persona-title">High Cognitive Load Sensitivity</span></h4>
+              <p class="persona-desc">Difficulty with complex layouts</p>
+              <p class="persona-needs"><span class="label">Recommended actions:</span> <span class="persona-needs-text">Simplified layout, progressive disclosure, remove distractions</span></p>
+              <p class="persona-sources"><span class="label">Sources:</span> LLM-generated, WCAG 2.2, expert feedback</p>
+            </li>
+            <li class="persona" id="persona-ca2" data-id="CA2" data-category="CA">
+              <h4><span class="persona-id">CA2</span> <span class="persona-title">No Time Constraints</span></h4>
+              <p class="persona-desc">User needs extended time for actions</p>
+              <p class="persona-needs"><span class="label">Recommended actions:</span> <span class="persona-needs-text">Disable or lengthen form/input timeouts</span></p>
+              <p class="persona-sources"><span class="label">Sources:</span> WCAG 2.2</p>
+            </li>
+            <li class="persona" id="persona-ca3" data-id="CA3" data-category="CA">
+              <h4><span class="persona-id">CA3</span> <span class="persona-title">Guided Helper Mode</span></h4>
+              <p class="persona-desc">User benefits from instructional help and guidance</p>
+              <p class="persona-needs"><span class="label">Recommended actions:</span> <span class="persona-needs-text">Add contextual help, inline tooltips, onboarding hints</span></p>
+              <p class="persona-sources"><span class="label">Sources:</span> WCAG 2.2</p>
+            </li>
+            <li class="persona" id="persona-ca4" data-id="CA4" data-category="CA">
+              <h4><span class="persona-id">CA4</span> <span class="persona-title">Simplified Language Mode</span></h4>
+              <p class="persona-desc">User prefers plain or simplified reading level</p>
+              <p class="persona-needs"><span class="label">Recommended actions:</span> <span class="persona-needs-text">Simplify UI content, use short words/sentences</span></p>
+              <p class="persona-sources"><span class="label">Sources:</span> WCAG 2.2</p>
+            </li>
+            <li class="persona" id="persona-ca5" data-id="CA5" data-category="CA">
+              <h4><span class="persona-id">CA5</span> <span class="persona-title">Explanation Clarity Seeker</span></h4>
+              <p class="persona-desc">User relies on clarity and justification in explanations</p>
+              <p class="persona-needs"><span class="label">Recommended actions:</span> <span class="persona-needs-text">Improve transparency, provide visual reasoning and step-by-step breakdowns</span></p>
+              <p class="persona-sources"><span class="label">Sources:</span> expert feedback</p>
+            </li>
+            <li class="persona" id="persona-ca6" data-id="CA6" data-category="CA">
+              <h4><span class="persona-id">CA6</span> <span class="persona-title">Neurodivergent (Autism, ADHD)</span></h4>
+              <p class="persona-desc">Needs predictability, minimal surprises</p>
+              <p class="persona-needs"><span class="label">Recommended actions:</span> <span class="persona-needs-text">Consistent structure, no autoplay, customizable visuals</span></p>
+              <p class="persona-sources"><span class="label">Sources:</span> LLM-generated</p>
+            </li>
+            <li class="persona" id="persona-ca7" data-id="CA7" data-category="CA">
+              <h4><span class="persona-id">CA7</span> <span class="persona-title">Reading Disorders (Dyslexia)</span></h4>
+              <p class="persona-desc">Hard to read long text or confusing fonts</p>
+              <p class="persona-needs"><span class="label">Recommended actions:</span> <span class="persona-needs-text">Use dyslexia-friendly fonts, wider letter spacing, clean structure</span></p>
+              <p class="persona-sources"><span class="label">Sources:</span> LLM-generated, expert feedback</p>
+            </li>
+            <li class="persona" id="persona-ca8" data-id="CA8" data-category="CA">
+              <h4><span class="persona-id">CA8</span> <span class="persona-title">Motion Sensitivity</span></h4>
+              <p class="persona-desc">Sensitive to animation, parallax, or motion blur</p>
+              <p class="persona-needs"><span class="label">Recommended actions:</span> <span class="persona-needs-text">Disable transitions, simplify scroll effects</span></p>
+              <p class="persona-sources"><span class="label">Sources:</span> LLM-generated, WCAG 2.2</p>
+            </li>
+            <li class="persona" id="persona-ca9" data-id="CA9" data-category="CA">
+              <h4><span class="persona-id">CA9</span> <span class="persona-title">Attention or Anxiety Issues</span></h4>
+              <p class="persona-desc">Easily overwhelmed by clutter</p>
+              <p class="persona-needs"><span class="label">Recommended actions:</span> <span class="persona-needs-text">Remove pop-ups, remove visual overload, use white space intentionally</span></p>
+              <p class="persona-sources"><span class="label">Sources:</span> LLM-generated, WCAG 2.2</p>
+            </li>
+            <li class="persona" id="persona-ca10" data-id="CA10" data-category="CA">
+              <h4><span class="persona-id">CA10</span> <span class="persona-title">Language Variance User</span></h4>
+              <p class="persona-desc">Users mixing two languages or using non-standard regional terms</p>
+              <p class="persona-needs"><span class="label">Recommended actions:</span> <span class="persona-needs-text">Smart translation fallback, flexible language model, transliteration</span></p>
+              <p class="persona-sources"><span class="label">Sources:</span> LLM-generated</p>
+            </li>
+          </ul>
+        </section>
+        <section class="persona-group" id="cat-pa">
+          <h3 id="cat-pa-title" data-name="Personalization-Oriented Personas">Personalization-Oriented Personas <span class="group-meta">PA, 8 personas</span></h3>
+          <ul class="persona-grid">
+            <li class="persona" id="persona-pa1" data-id="PA1" data-category="PA">
+              <h4><span class="persona-id">PA1</span> <span class="persona-title">Minimalist UX Seeker</span></h4>
+              <p class="persona-desc">Likes a clean, focused experience</p>
+              <p class="persona-needs"><span class="label">Recommended actions:</span> <span class="persona-needs-text">Remove ads, disable carousels, use minimal design</span></p>
+              <p class="persona-sources"><span class="label">Sources:</span> LLM-generated, expert feedback</p>
+            </li>
+            <li class="persona" id="persona-pa2" data-id="PA2" data-category="PA">
+              <h4><span class="persona-id">PA2</span> <span class="persona-title">Power User</span></h4>
+              <p class="persona-desc">Needs keyboard shortcuts, bulk actions, quick nav</p>
+              <p class="persona-needs"><span class="label">Recommended actions:</span> <span class="persona-needs-text">Show advanced tools, enable shortcuts</span></p>
+              <p class="persona-sources"><span class="label">Sources:</span> LLM-generated</p>
+            </li>
+            <li class="persona" id="persona-pa3" data-id="PA3" data-category="PA">
+              <h4><span class="persona-id">PA3</span> <span class="persona-title">Multitasker</span></h4>
+              <p class="persona-desc">Works across tabs, windows, or multiple workflows</p>
+              <p class="persona-needs"><span class="label">Recommended actions:</span> <span class="persona-needs-text">Keep panels docked, support split views</span></p>
+              <p class="persona-sources"><span class="label">Sources:</span> LLM-generated</p>
+            </li>
+            <li class="persona" id="persona-pa4" data-id="PA4" data-category="PA">
+              <h4><span class="persona-id">PA4</span> <span class="persona-title">Visual Design Aesthetic Lover</span></h4>
+              <p class="persona-desc">Cares about typography, color palettes, smooth animations</p>
+              <p class="persona-needs"><span class="label">Recommended actions:</span> <span class="persona-needs-text">Enable theming, enable transitions, refined spacing</span></p>
+              <p class="persona-sources"><span class="label">Sources:</span> LLM-generated</p>
+            </li>
+            <li class="persona" id="persona-pa5" data-id="PA5" data-category="PA">
+              <h4><span class="persona-id">PA5</span> <span class="persona-title">Speed Prioritizer</span></h4>
+              <p class="persona-desc">Prefers instant actions, low-latency UIs</p>
+              <p class="persona-needs"><span class="label">Recommended actions:</span> <span class="persona-needs-text">Disable animations, preload content, reduce loading screens</span></p>
+              <p class="persona-sources"><span class="label">Sources:</span> LLM-generated, WCAG 2.2</p>
+            </li>
+            <li class="persona" id="persona-pa6" data-id="PA6" data-category="PA">
+              <h4><span class="persona-id">PA6</span> <span class="persona-title">Offline-Slow Internet Mode</span></h4>
+              <p class="persona-desc">Wants lightweight UI</p>
+              <p class="persona-needs"><span class="label">Recommended actions:</span> <span class="persona-needs-text">Remove heavy images/scripts, preload essentials</span></p>
+              <p class="persona-sources"><span class="label">Sources:</span> LLM-generated</p>
+            </li>
+            <li class="persona" id="persona-pa7" data-id="PA7" data-category="PA">
+              <h4><span class="persona-id">PA7</span> <span class="persona-title">Personalized Language User</span></h4>
+              <p class="persona-desc">Needs UI in native/preferred language</p>
+              <p class="persona-needs"><span class="label">Recommended actions:</span> <span class="persona-needs-text">Auto-localize text, labels, alt tags</span></p>
+              <p class="persona-sources"><span class="label">Sources:</span> LLM-generated</p>
+            </li>
+            <li class="persona" id="persona-pa8" data-id="PA8" data-category="PA">
+              <h4><span class="persona-id">PA8</span> <span class="persona-title">Left-handed User</span></h4>
+              <p class="persona-desc">Prefers reversed button alignment</p>
+              <p class="persona-needs"><span class="label">Recommended actions:</span> <span class="persona-needs-text">Flip layout, adjust gesture direction</span></p>
+              <p class="persona-sources"><span class="label">Sources:</span> LLM-generated</p>
+            </li>
+          </ul>
+        </section>
+        <section class="persona-group" id="cat-ba">
+          <h3 id="cat-ba-title" data-name="Behavioral &amp; Emotional UX">Behavioral &amp; Emotional UX <span class="group-meta">BA, 13 personas</span></h3>
+          <ul class="persona-grid">
+            <li class="persona" id="persona-ba1" data-id="BA1" data-category="BA">
+              <h4><span class="persona-id">BA1</span> <span class="persona-title">Impatient User</span></h4>
+              <p class="persona-desc">Gets annoyed by slow-loading pages, transitions, or unclear flows</p>
+              <p class="persona-needs"><span class="label">Recommended actions:</span> <span class="persona-needs-text">Skip animations, show instant feedback, prioritize speed, inline validation</span></p>
+              <p class="persona-sources"><span class="label">Sources:</span> LLM-generated</p>
+            </li>
+            <li class="persona" id="persona-ba2" data-id="BA2" data-category="BA">
+              <h4><span class="persona-id">BA2</span> <span class="persona-title">Perfectionist</span></h4>
+              <p class="persona-desc">Notices small design flaws, inconsistencies, and misalignments</p>
+              <p class="persona-needs"><span class="label">Recommended actions:</span> <span class="persona-needs-text">Clean layout, pixel-perfect alignment, no UI glitches</span></p>
+              <p class="persona-sources"><span class="label">Sources:</span> LLM-generated</p>
+            </li>
+            <li class="persona" id="persona-ba3" data-id="BA3" data-category="BA">
+              <h4><span class="persona-id">BA3</span> <span class="persona-title">Anxious User</span></h4>
+              <p class="persona-desc">Overthinks each step, hesitates on forms or irreversible actions</p>
+              <p class="persona-needs"><span class="label">Recommended actions:</span> <span class="persona-needs-text">Confirmation dialogs, undo options, calming feedback</span></p>
+              <p class="persona-sources"><span class="label">Sources:</span> LLM-generated</p>
+            </li>
+            <li class="persona" id="persona-ba4" data-id="BA4" data-category="BA">
+              <h4><span class="persona-id">BA4</span> <span class="persona-title">Curious Explorer</span></h4>
+              <p class="persona-desc">Likes to click, dig, and discover new things</p>
+              <p class="persona-needs"><span class="label">Recommended actions:</span> <span class="persona-needs-text">Encourage exploration, show what&#x27;s clickable, breadcrumbs</span></p>
+              <p class="persona-sources"><span class="label">Sources:</span> LLM-generated</p>
+            </li>
+            <li class="persona" id="persona-ba5" data-id="BA5" data-category="BA">
+              <h4><span class="persona-id">BA5</span> <span class="persona-title">Rager-Frustrated Easily</span></h4>
+              <p class="persona-desc">Gets mad quickly when something doesn&#x27;t work</p>
+              <p class="persona-needs"><span class="label">Recommended actions:</span> <span class="persona-needs-text">Clear error messages, prevent dead ends, offer “panic button” refresh</span></p>
+              <p class="persona-sources"><span class="label">Sources:</span> LLM-generated</p>
+            </li>
+            <li class="persona" id="persona-ba6" data-id="BA6" data-category="BA">
+              <h4><span class="persona-id">BA6</span> <span class="persona-title">Passive Scroller</span></h4>
+              <p class="persona-desc">Scrolls endlessly but doesn&#x27;t take action</p>
+              <p class="persona-needs"><span class="label">Recommended actions:</span> <span class="persona-needs-text">Highlight CTAs, anchor menus, interruptive recommendations</span></p>
+              <p class="persona-sources"><span class="label">Sources:</span> LLM-generated</p>
+            </li>
+            <li class="persona" id="persona-ba7" data-id="BA7" data-category="BA">
+              <h4><span class="persona-id">BA7</span> <span class="persona-title">Goal-Oriented Sprinter</span></h4>
+              <p class="persona-desc">Opens browser just to complete one task fast</p>
+              <p class="persona-needs"><span class="label">Recommended actions:</span> <span class="persona-needs-text">One-tap access to recent actions, skip homepage fluff</span></p>
+              <p class="persona-sources"><span class="label">Sources:</span> LLM-generated</p>
+            </li>
+            <li class="persona" id="persona-ba8" data-id="BA8" data-category="BA">
+              <h4><span class="persona-id">BA8</span> <span class="persona-title">Casual Multitasker</span></h4>
+              <p class="persona-desc">Leaves tabs open, switches tasks, forgets where they were</p>
+              <p class="persona-needs"><span class="label">Recommended actions:</span> <span class="persona-needs-text">Save context, auto-restore state, progress bars</span></p>
+              <p class="persona-sources"><span class="label">Sources:</span> LLM-generated</p>
+            </li>
+            <li class="persona" id="persona-ba9" data-id="BA9" data-category="BA">
+              <h4><span class="persona-id">BA9</span> <span class="persona-title">Error-Aware User</span></h4>
+              <p class="persona-desc">User hesitates or fears making errors in forms</p>
+              <p class="persona-needs"><span class="label">Recommended actions:</span> <span class="persona-needs-text">Offer confirmation, undo, validation prompts</span></p>
+              <p class="persona-sources"><span class="label">Sources:</span> WCAG 2.2</p>
+            </li>
+            <li class="persona" id="persona-ba10" data-id="BA10" data-category="BA">
+              <h4><span class="persona-id">BA10</span> <span class="persona-title">Delayed Reactor</span></h4>
+              <p class="persona-desc">Doesn&#x27;t notice UI feedback unless it&#x27;s obvious</p>
+              <p class="persona-needs"><span class="label">Recommended actions:</span> <span class="persona-needs-text">Bigger transitions, confirmation badges, subtle audio cue</span></p>
+              <p class="persona-sources"><span class="label">Sources:</span> LLM-generated</p>
+            </li>
+            <li class="persona" id="persona-ba11" data-id="BA11" data-category="BA">
+              <h4><span class="persona-id">BA11</span> <span class="persona-title">Confidence-Limited User</span></h4>
+              <p class="persona-desc">User struggles with self-trust in decision-making</p>
+              <p class="persona-needs"><span class="label">Recommended actions:</span> <span class="persona-needs-text">Provide confidence ratings, examples, highlight trustworthy content</span></p>
+              <p class="persona-sources"><span class="label">Sources:</span> expert feedback</p>
+            </li>
+            <li class="persona" id="persona-ba12" data-id="BA12" data-category="BA">
+              <h4><span class="persona-id">BA12</span> <span class="persona-title">Temporal Confidence Variability</span></h4>
+              <p class="persona-desc">User is unsure when evaluations change over time or feel unstable</p>
+              <p class="persona-needs"><span class="label">Recommended actions:</span> <span class="persona-needs-text">Show update timestamps, explain what changed and why</span></p>
+              <p class="persona-sources"><span class="label">Sources:</span> expert feedback</p>
+            </li>
+            <li class="persona" id="persona-ba13" data-id="BA13" data-category="BA">
+              <h4><span class="persona-id">BA13</span> <span class="persona-title">Collaborative Analyzer</span></h4>
+              <p class="persona-desc">User benefits from combining human + AI perspectives</p>
+              <p class="persona-needs"><span class="label">Recommended actions:</span> <span class="persona-needs-text">Display multiple viewpoints, offer comparisons or toggles</span></p>
+              <p class="persona-sources"><span class="label">Sources:</span> expert feedback</p>
+            </li>
+          </ul>
+        </section>
+        <section class="persona-group" id="cat-ha">
+          <h3 id="cat-ha-title" data-name="Hearing &amp; Media Accessibility">Hearing &amp; Media Accessibility <span class="group-meta">HA, 2 personas</span></h3>
+          <ul class="persona-grid">
+            <li class="persona" id="persona-ha1" data-id="HA1" data-category="HA">
+              <h4><span class="persona-id">HA1</span> <span class="persona-title">Visual Notifications</span></h4>
+              <p class="persona-desc">User prefers visual alerts over audio notifications</p>
+              <p class="persona-needs"><span class="label">Recommended actions:</span> <span class="persona-needs-text">Replace sound cues with on-screen messages</span></p>
+              <p class="persona-sources"><span class="label">Sources:</span> WCAG 2.2</p>
+            </li>
+            <li class="persona" id="persona-ha2" data-id="HA2" data-category="HA">
+              <h4><span class="persona-id">HA2</span> <span class="persona-title">Captions &amp; Transcripts</span></h4>
+              <p class="persona-desc">User requires captions or transcripts for multimedia</p>
+              <p class="persona-needs"><span class="label">Recommended actions:</span> <span class="persona-needs-text">Prompt for captions, display transcript when available</span></p>
+              <p class="persona-sources"><span class="label">Sources:</span> WCAG 2.2</p>
+            </li>
+          </ul>
+        </section>
+        <section class="persona-group" id="cat-sa">
+          <h3 id="cat-sa-title" data-name="General Safety">General Safety <span class="group-meta">SA, 2 personas</span></h3>
+          <ul class="persona-grid">
+            <li class="persona" id="persona-sa1" data-id="SA1" data-category="SA">
+              <h4><span class="persona-id">SA1</span> <span class="persona-title">No Autoplay Media</span></h4>
+              <p class="persona-desc">User wants control over media playback</p>
+              <p class="persona-needs"><span class="label">Recommended actions:</span> <span class="persona-needs-text">Block or pause auto-playing videos, carousels</span></p>
+              <p class="persona-sources"><span class="label">Sources:</span> WCAG 2.2, expert feedback</p>
+            </li>
+            <li class="persona" id="persona-sa2" data-id="SA2" data-category="SA">
+              <h4><span class="persona-id">SA2</span> <span class="persona-title">Seizure-Safe Mode</span></h4>
+              <p class="persona-desc">User is sensitive to flashing or high motion visuals</p>
+              <p class="persona-needs"><span class="label">Recommended actions:</span> <span class="persona-needs-text">Block fast transitions, remove flashing effects</span></p>
+              <p class="persona-sources"><span class="label">Sources:</span> WCAG 2.2</p>
+            </li>
+          </ul>
+        </section>
+        <section class="persona-group" id="cat-ia">
+          <h3 id="cat-ia-title" data-name="Input Style">Input Style <span class="group-meta">IA, 1 persona</span></h3>
+          <ul class="persona-grid">
+            <li class="persona" id="persona-ia1" data-id="IA1" data-category="IA">
+              <h4><span class="persona-id">IA1</span> <span class="persona-title">Voice-Only User</span></h4>
+              <p class="persona-desc">Uses voice assistants or speech-only input</p>
+              <p class="persona-needs"><span class="label">Recommended actions:</span> <span class="persona-needs-text">ARIA labels, voice instructions, audio feedback</span></p>
+              <p class="persona-sources"><span class="label">Sources:</span> LLM-generated</p>
+            </li>
+          </ul>
+        </section>
+<!-- PERSONAS:END -->
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" id="construction">
+    <div class="wrap">
+      <div class="prose">
+        <h2 id="construction-title">How the taxonomy was built</h2>
+        <p>The taxonomy combines three sources to represent diverse web user needs and to support both accessibility compliance and practical personalization. The personas were built in three phases, following established persona methodology, and then merged where they overlapped.</p>
+        <ol class="steps">
+          <li><strong>Exploratory phase.</strong> ChatGPT-4o was prompted to generate personas around everyday user motivations and challenges. This produced 30 initial personas.</li>
+          <li><strong>Standards phase.</strong> WCAG 2.2 guidelines were translated into 20 personas aligned with accessibility success criteria. Ten of them come from this source only.</li>
+          <li><strong>Expert phase.</strong> Feedback from 10 UX professionals refined the personas and added 4 new ones.</li>
+        </ol>
+        <p>Duplicate and near-identical personas, meaning those with the same target impairment, recommended actions and intended user group, were merged, which left 45 unique personas. The number 45 is an outcome of this process rather than a target, and a set of this size is consistent with research showing that larger persona sets can cover diverse user needs without lowering perceived quality (<a href="https://doi.org/10.1016/j.ijhcs.2022.102915">Salminen et al., 2022</a>). None of the six experts who later rated the adaptations in the study took part in building the personas, which kept the expert evaluation independent.</p>
+      </div>
+
+      <div class="venn-layout">
+        <figure class="figure">
+          <div class="venn-frame">
+            <svg class="venn" viewBox="0 0 800 500" role="img" aria-labelledby="venn-svg-title" focusable="false">
+              <title id="venn-svg-title">Venn diagram of three overlapping circles labelled LLM, WCAG 2.2 and Expert. LLM only: 19. WCAG only: 10. Expert only: 4. LLM and WCAG: 5. LLM and Expert: 2. WCAG and Expert: 1. All three: 4. Total 45 personas.</title>
+              <circle class="v-llm" cx="250" cy="262" r="200"/>
+              <circle class="v-wcag" cx="530" cy="295" r="175"/>
+              <circle class="v-expert" cx="450" cy="160" r="130"/>
+              <text class="v-num" x="202" y="284">19</text>
+              <text class="v-num" x="572" y="356">10</text>
+              <text class="v-num" x="434" y="86">4</text>
+              <text class="v-num" x="398" y="322">5</text>
+              <text class="v-num" x="364" y="154">2</text>
+              <text class="v-num" x="506" y="190">1</text>
+              <text class="v-num" x="408" y="238">4</text>
+              <text class="v-label" x="26" y="486" text-anchor="start">LLM</text>
+              <text class="v-label" x="612" y="58" text-anchor="start">Expert</text>
+              <text class="v-label" x="786" y="486" text-anchor="end">WCAG 2.2</text>
+            </svg>
+          </div>
+          <figcaption>Origins of the 45 personas, showing how each source adds to the diversity of the taxonomy. The three sources are the LLM phase (ChatGPT-4o), WCAG 2.2 and feedback from UX professionals, which added 4 new personas. 19 come only from the LLM phase, 10 only from WCAG 2.2, 4 only from experts, and 12 from more than one source.</figcaption>
+        </figure>
+        <div class="table-block">
+          <p class="table-title" id="venn-caption">Personas by source</p>
+          <div class="table-scroll" role="region" aria-labelledby="venn-caption" tabindex="0">
+          <table aria-labelledby="venn-caption">
+            <thead>
+              <tr><th scope="col">Source</th><th scope="col" class="num">Personas</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">LLM phase only</th><td class="num">19</td></tr>
+              <tr><th scope="row">WCAG 2.2 only</th><td class="num">10</td></tr>
+              <tr><th scope="row">Expert feedback only</th><td class="num">4</td></tr>
+              <tr><th scope="row">LLM and WCAG 2.2</th><td class="num">5</td></tr>
+              <tr><th scope="row">LLM and expert feedback</th><td class="num">2</td></tr>
+              <tr><th scope="row">WCAG 2.2 and expert feedback</th><td class="num">1</td></tr>
+              <tr><th scope="row">All three sources</th><td class="num">4</td></tr>
+            </tbody>
+            <tfoot>
+              <tr><th scope="row">Total</th><td class="num">45</td></tr>
+            </tfoot>
+          </table>
+          </div>
+        </div>
+      </div>
+      <div class="prose sources-note">
+        <p>On each persona card, &ldquo;Sources&rdquo; lists the construction phases that produced or matched the persona, from the set flags in the persona file of the PL_WebEval repository.</p>
+      </div>
+
+      <div class="prose">
+        <h3 id="categories-title">Categories</h3>
+        <p>The personas are spread across the eight categories with reasonable balance. Shannon entropy is H&nbsp;=&nbsp;2.63 (log<sub>2</sub>) and evenness is J&nbsp;=&nbsp;0.88, with category sizes ranging from 13 personas in Behavioral &amp; Emotional UX to 1 in Input Style.</p>
+      </div>
+      <div class="table-block narrow">
+        <p class="table-title" id="cat-caption">Personas per category</p>
+        <div class="table-scroll" role="region" aria-labelledby="cat-caption" tabindex="0">
+        <table class="cat-table" aria-labelledby="cat-caption">
+          <thead>
+            <tr><th scope="col">Code</th><th scope="col">Category</th><th scope="col" class="num">Personas</th><th scope="col" class="bar-cell">Relative size</th></tr>
+          </thead>
+          <tbody>
+<!-- CATEGORY-ROWS:START -->
+            <tr><td>VA</td><th scope="row">Visual Accessibility</th><td class="num">5</td><td class="bar-cell"><span class="bar" style="width: 38.5%" aria-hidden="true"></span></td></tr>
+            <tr><td>MA</td><th scope="row">Motor &amp; Navigation Support</th><td class="num">4</td><td class="bar-cell"><span class="bar" style="width: 30.8%" aria-hidden="true"></span></td></tr>
+            <tr><td>CA</td><th scope="row">Cognitive &amp; Neurodivergent UX</th><td class="num">10</td><td class="bar-cell"><span class="bar" style="width: 76.9%" aria-hidden="true"></span></td></tr>
+            <tr><td>PA</td><th scope="row">Personalization-Oriented Personas</th><td class="num">8</td><td class="bar-cell"><span class="bar" style="width: 61.5%" aria-hidden="true"></span></td></tr>
+            <tr><td>BA</td><th scope="row">Behavioral &amp; Emotional UX</th><td class="num">13</td><td class="bar-cell"><span class="bar" style="width: 100.0%" aria-hidden="true"></span></td></tr>
+            <tr><td>HA</td><th scope="row">Hearing &amp; Media Accessibility</th><td class="num">2</td><td class="bar-cell"><span class="bar" style="width: 15.4%" aria-hidden="true"></span></td></tr>
+            <tr><td>SA</td><th scope="row">General Safety</th><td class="num">2</td><td class="bar-cell"><span class="bar" style="width: 15.4%" aria-hidden="true"></span></td></tr>
+            <tr><td>IA</td><th scope="row">Input Style</th><td class="num">1</td><td class="bar-cell"><span class="bar" style="width: 7.7%" aria-hidden="true"></span></td></tr>
+<!-- CATEGORY-ROWS:END -->
+          </tbody>
+          <tfoot>
+            <tr><td></td><th scope="row">Total</th><td class="num">45</td><td></td></tr>
+          </tfoot>
+        </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="limits">
+    <div class="wrap">
+      <div class="prose">
+        <h2 id="limits-title">Scope and future work</h2>
+        <ul>
+          <li>The personas are need-based profiles built from accessibility standards, AI-generated user narratives and expert refinement. They are designed to configure automated adaptation, rather than to serve as empirically grounded archetypes of real user populations.</li>
+          <li>They span disability-related needs, such as Low Vision, Reduced Dexterity and <span class="nowrap">Seizure-Safe Mode</span>, and broader behavioural and preference-based profiles, such as Impatient User, Perfectionist and <span class="nowrap">Left-handed User</span>. Future versions could separate these two groups more sharply to support more targeted analysis.</li>
+          <li>They were generated with an AI model and refined by UX professionals. They were not co-designed with people who have the disabilities represented, and future versions would benefit from such co-design.</li>
+          <li>PersonaLayer&rsquo;s CSS and JavaScript injection is best suited to changes in visual presentation, layout and behaviour. About one-third of the personas have needs that extend beyond this scope, such as semantic HTML repair, screen-reader semantics or media alternatives, and future analyses can report results for these personas separately.</li>
+          <li>The entropy figure measures balance across categories rather than how fully each category covers its needs, and content validity was addressed through the expert refinement phase. No formal saturation analysis was carried out, and future work can add one to test whether more personas would widen coverage.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" id="data">
+    <div class="wrap">
+      <div class="prose">
+        <h2 id="data-title">Open data</h2>
+        <p>The taxonomy is openly available as a reusable foundation for modelling diverse user needs in adaptive web systems. It is part of the PL_WebEval repository, and the data shown on this page can be downloaded as CSV or JSON.</p>
+        <ul>
+          <li><a href="data/personas.csv" type="text/csv" download>Persona list as CSV</a> (<code>data/personas.csv</code>)</li>
+          <li><a href="data/personas.json" type="application/json">Persona data used on this page</a> (JSON)</li>
+        </ul>
+        <p>Both files give each persona&rsquo;s ID, name, category, description and recommended actions, in the wording of the persona table in Chapter 3 of the dissertation. The JSON file also lists the sources.</p>
+        <p>The IDs on this page (VA1, MA1 and so on) follow that table. The persona file in the PL_WebEval repository uses its own internal IDs. A few names and descriptions there and in the extension&rsquo;s drop-down list differ slightly in wording, and both list Language Variance User under a separate &ldquo;Advanced Cognitive&rdquo; label and call the PA category &ldquo;Personalization-Oriented Profiles&rdquo;; the dissertation groups the 45 personas into the eight categories shown here.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <h2>PersonaLayer</h2>
+      <p>An open-source research framework for adapting live web interfaces to UX personas with large language models.</p>
+      <p>To cite PersonaLayer, please use the <a href="about.html#cite">dissertation</a>.</p>
+    </div>
+    <div>
+      <h2>Pages</h2>
+      <ul>
+        <li><a href="personas.html">Personas</a></li>
+        <li><a href="study.html">Study</a></li>
+        <li><a href="tools.html">Tools</a></li>
+        <li><a href="about.html">About &amp; cite</a></li>
+        <li><a href="about.html#publications">Publications</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Source code</h2>
+      <ul>
+        <li><a href="https://github.com/PersonaLayer">PersonaLayer on GitHub</a></li>
+        <li><a href="https://github.com/PersonaLayer/PL_WebAssist">PL_WebAssist repository</a></li>
+        <li><a href="https://github.com/PersonaLayer/PL_WebEval">PL_WebEval repository</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Contact</h2>
+      <p>Emirhan Aksu<br><a href="mailto:emirhan.aksu@rmit.edu.vn">emirhan.aksu@rmit.edu.vn</a></p>
+    </div>
+  </div>
+  <div class="wrap footer-base">
+    <p>Code is released under the Apache License 2.0. Site text and figures &copy; 2025&ndash;2026 Emirhan Aksu. PersonaLayer was developed by Emirhan Aksu and Ali Mert Coygun. This site uses no cookies, analytics or third-party resources.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,56 @@
+# PersonaLayer website
+
+Source of the PersonaLayer project website. Plain HTML, CSS and JavaScript, with no build step, no frameworks and no requests to other sites (no web fonts, CDNs, analytics or embeds).
+
+## Preview locally
+
+```bash
+python -m http.server 8770
+```
+
+Then open http://127.0.0.1:8770/. The pages also open directly from disk, except that `404.html` uses root-relative links (GitHub Pages serves it at any missing path, including nested ones).
+
+## Structure
+
+| Path | Content |
+|---|---|
+| `index.html` | What PersonaLayer is, the three parts, the study at a glance, the main finding, scope, authors and citation |
+| `personas.html` | The 45 personas with search and category filters, and how the taxonomy was built |
+| `study.html` | Research questions, design, measures, results, what they mean for practice, feasibility pilot, limitations and data availability |
+| `tools.html` | PL_WebAssist and PL_WebEval: what they do, installation, privacy, output |
+| `about.html` | People, citation (BibTeX with a copy button), publications, licence, contact, accessibility statement |
+| `404.html` | Not-found page |
+| `assets/css/style.css` | All styles; colour tokens on `:root` with a dark-mode variant |
+| `assets/js/main.js` | Progressive enhancements: mobile menu, persona filters, copy buttons, tab stops only on scroll areas that actually scroll |
+| `assets/img/` | Figures (flattened onto white) and the Open Graph image. The model-ranking figure (`index.html`, `study.html`) and the persona-origins Venn diagram (`personas.html`) are drawn in HTML and inline SVG, not as images |
+| `data/personas.json`, `data/categories.json` | Persona data shown on `personas.html` |
+| `data/personas.csv` | Persona list for download (ID, name, category, description, recommended actions), written from `data/personas.json` in UTF-8 with a byte-order mark so that Excel shows the characters correctly |
+| `scripts/render_personas.py` | Regenerates the persona list in `personas.html` from the JSON files |
+| `scripts/build_venn_svg.py` | Prints the persona-origins Venn diagram (inline SVG in `personas.html`) from `data/personas.json` |
+| `scripts/build_personas_csv.py` | Writes `data/personas.csv` from `data/personas.json` |
+
+## Updating the personas
+
+The persona list is static HTML, so it works without JavaScript; `main.js` only filters it. After editing `data/personas.json` or `data/categories.json`, run:
+
+```bash
+python scripts/render_personas.py
+python scripts/build_personas_csv.py
+```
+
+If the persona sources change, also run `python scripts/build_venn_svg.py .` and paste its output into the figure in `personas.html`.
+
+## Content rules
+
+- To cite PersonaLayer, please use the dissertation (Aksu, 2026). The Study page summarizes the design and results of the study, which are reported in full in Chapter 3 of the dissertation. Every number on the site must match that chapter.
+- The models' scores are self-assessments, not accessibility measurements, so report them as what each model said about its own work. The 10-person pilot was a feasibility check and supports no conclusion about differences between models.
+- The benchmark results of all 270 scenarios are openly available in the `study_data` folder of the PL_WebEval repository; the anonymized expert ratings are available from the authors on reasonable request. Keep the data statements on the Study, Home and About pages consistent with this.
+- Keep the site at WCAG 2.2 AA, with one `h1` per page, visible focus, 4.5:1 text contrast, keyboard operation and no horizontal scrolling at 320 px.
+
+## Deployment
+
+GitHub Pages serves the repository root at https://personalayer.github.io/ only if the repository is named `personalayer.github.io` and belongs to the PersonaLayer organisation. The canonical, Open Graph, JSON-LD, sitemap and robots URLs and the root-relative links in `404.html` assume this address. From a repository with any other name, the site is served at `https://personalayer.github.io/<repository>/`, so those URLs and the `href` and `src` values in `404.html` must then include the repository name. `.nojekyll` turns off Jekyll processing. Working material such as drafts and QA reports is kept outside this folder, so copying or uploading the whole folder deploys only the site. `.gitignore` also excludes `_brief/`, `_drafts/` and `_qa/` in case such folders are created here again.
+
+## Licence
+
+The PersonaLayer source code (PL_WebAssist, PL_WebEval) is released under the Apache License 2.0. Text and figures on this website are © 2025–2026 Emirhan Aksu. PersonaLayer was developed by Emirhan Aksu and Ali Mert Coygun.

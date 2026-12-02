@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PersonaLayer: adapting web interfaces to UX personas</title>
+<meta name="description" content="Open-source framework that uses large language models to adapt live web interfaces to 45 UX personas, evaluated with 1,620 blinded expert ratings. It includes a benchmarking tool and a Chrome extension.">
+<link rel="canonical" href="https://personalayer.github.io/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11151b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PersonaLayer">
+<meta property="og:title" content="PersonaLayer: adapting web interfaces to UX personas with large language models">
+<meta property="og:description" content="An open-source research framework with a 45-persona taxonomy, a benchmarking tool and a Chrome extension. A study of 270 adaptation scenarios, with 1,620 blinded expert ratings, suggests that AI self-scoring should complement, not replace, human evaluation.">
+<meta property="og:url" content="https://personalayer.github.io/">
+<meta property="og:image" content="https://personalayer.github.io/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PersonaLayer: adapting live web interfaces to UX personas with large language models. 45 personas, 270 adaptation scenarios, 1,620 blinded expert ratings.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "PersonaLayer",
+      "url": "https://personalayer.github.io/",
+      "description": "Open-source research framework that uses large language models to adapt live web interfaces to UX personas."
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "PL_WebAssist",
+      "description": "Manifest V3 Chrome extension that applies persona-driven adaptations to the page being viewed.",
+      "codeRepository": "https://github.com/PersonaLayer/PL_WebAssist",
+      "programmingLanguage": "JavaScript",
+      "license": "https://www.apache.org/licenses/LICENSE-2.0"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "PL_WebEval",
+      "description": "Python and Playwright tool for benchmarking persona-driven adaptations on live websites.",
+      "codeRepository": "https://github.com/PersonaLayer/PL_WebEval",
+      "programmingLanguage": "Python",
+      "license": "https://www.apache.org/licenses/LICENSE-2.0"
+    }
+  ]
+}
+</script>
+<script>document.documentElement.classList.add('js');</script>
+<script src="assets/js/main.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="m-bg" width="32" height="32" rx="7"/><rect class="m-bar" x="6" y="7" width="15" height="5" rx="1.5" opacity=".6"/><rect class="m-bar" x="8.5" y="13.5" width="15" height="5" rx="1.5" opacity=".8"/><rect class="m-bar" x="11" y="20" width="15" height="5" rx="1.5"/></svg>
+      <span>PersonaLayer</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"><span class="nav-toggle-icon" aria-hidden="true"></span>Menu</button>
+    <nav id="primary-nav" class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="personas.html">Personas</a></li>
+        <li><a href="study.html">Study</a></li>
+        <li><a href="tools.html">Tools</a></li>
+        <li><a href="about.html">About &amp; cite</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-text">
+        <h1 id="page-title">PersonaLayer</h1>
+        <p class="lead">An open-source research framework that uses large language models to adapt live web interfaces to people&rsquo;s perceptual, cognitive, motor and situational needs.</p>
+        <p>A persona describes a need, such as low vision or sensitivity to motion. A language model reads the persona and the page, then writes CSS and JavaScript that the browser applies to the rendered page. The website itself is not changed, and other visitors see it as usual. PersonaLayer brings together a taxonomy of 45 personas, a tool for benchmarking these adaptations at scale, and a Chrome extension for trying them on live pages. The accompanying study benchmarked three language models on 270 adaptation scenarios across two live <span class="nowrap">e-commerce</span> websites and compared their <span class="nowrap">self-assessed</span> scores with 1,620 blinded expert ratings.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="study.html">Read about the study</a>
+          <a class="btn btn-secondary" href="personas.html">Browse the 45 personas</a>
+        </div>
+      </div>
+
+      <figure class="layer-figure">
+        <div class="layer-demo" aria-hidden="true">
+          <div class="sheet sheet-page">
+            <span class="wf wf-bar"></span>
+            <div class="wf-row">
+              <span class="wf wf-img"></span>
+              <div class="wf-lines">
+                <span class="wf wf-line"></span>
+                <span class="wf wf-line"></span>
+                <span class="wf wf-line short"></span>
+                <span class="wf wf-line"></span>
+                <span class="wf wf-line short"></span>
+              </div>
+            </div>
+            <div class="wf-lines">
+              <span class="wf wf-line"></span>
+              <span class="wf wf-line"></span>
+              <span class="wf wf-line short"></span>
+            </div>
+          </div>
+          <div class="sheet sheet-layer">
+            <span class="layer-tag">Persona: Low Vision</span>
+<pre class="layer-code"><span class="c">/* generated override */</span>
+body {
+  font-size: 150%;
+  line-height: 1.8;
+}</pre>
+            <div class="layer-lines">
+              <span class="wf wf-line"></span>
+              <span class="wf wf-line short"></span>
+              <span class="wf wf-line"></span>
+            </div>
+          </div>
+        </div>
+        <figcaption>Illustration of the mechanism. For a Low Vision persona, a model may generate overrides such as enlarged fonts (150%) and taller line height (1.8). The browser applies them as a style sheet on top of the rendered page.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="wrap">
+      <div class="prose">
+        <h2 id="problem-title">Why it matters</h2>
+        <p>Web interfaces rarely adapt to these needs. Commercial accessibility overlays offer predefined adjustments, such as higher contrast, but lack the flexibility to adapt to an individual context and often introduce usability errors on complex pages (<a href="https://hh.diva-portal.org/smash/get/diva2:1877583/FULLTEXT01.pdf">Kubesch, 2024</a>; <a href="https://doi.org/10.1145/3663548.3675650">Makati, Tigwell and Shinohara, 2024</a>).</p>
+        <p>Large language models can write interface code for a described need. That raises two questions for research. How well do they adapt real, complex pages, and can their own judgement of the result be trusted? PersonaLayer provides the personas, the benchmark and the browser tool needed to study both.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="parts-title">Three open, reusable parts</h2>
+        <p>The taxonomy describes the needs. The two tools apply and evaluate adaptations. Both tools are open source under the Apache License 2.0.</p>
+      </div>
+      <ul class="parts">
+        <li class="part">
+          <h3>45-persona taxonomy</h3>
+          <p class="part-kind">Personas in eight categories</p>
+          <p>Built from three sources (a language model, WCAG 2.2 and feedback from UX professionals), the personas range from Low Vision and Keyboard-Only Navigator to Impatient User. Each persona states a user context, key needs and recommended actions, and is given to the model as a structured input.</p>
+          <ul class="part-links">
+            <li><a href="personas.html">Browse the personas</a></li>
+            <li><a href="data/personas.csv" type="text/csv" download>Persona list as CSV</a></li>
+          </ul>
+        </li>
+        <li class="part">
+          <h3>PL_WebEval</h3>
+          <p class="part-kind">Benchmarking tool, Python and Playwright</p>
+          <p>Opens live websites in headless Chromium, asks a model to adapt each page for a persona, captures the page before and after, and records the model&rsquo;s <span class="nowrap">self-assessed</span> scores. New models, websites and persona sets can be added without redesigning the pipeline.</p>
+          <ul class="part-links">
+            <li><a href="tools.html#pl-webeval">How PL_WebEval works</a></li>
+            <li><a href="https://github.com/PersonaLayer/PL_WebEval">PL_WebEval on GitHub</a></li>
+          </ul>
+        </li>
+        <li class="part">
+          <h3>PL_WebAssist</h3>
+          <p class="part-kind">Chrome extension, Manifest V3</p>
+          <p>Adapts the page you are viewing for one of the 45 personas or for a description in your own words, and summarizes the CSS and JavaScript changes it made in plain language.</p>
+          <ul class="part-links">
+            <li><a href="tools.html#pl-webassist">How PL_WebAssist works</a></li>
+            <li><a href="https://github.com/PersonaLayer/PL_WebAssist">PL_WebAssist on GitHub</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="glance-title">The study at a glance</h2>
+        <p>In November 2025, three language models adapted two live <span class="nowrap">e-commerce</span> websites for every persona. The adaptations were applied only in the researchers&rsquo; own browser sessions, and the websites themselves were not changed. Six UX and UI experts with 5 to 18 years of experience then rated each adaptation without knowing which model had made it.</p>
+      </div>
+
+      <p class="equation">
+        <span class="term"><span class="n">45</span> <span class="t">personas</span></span>
+        <span class="eq-step"><span class="op">&times;</span> <span class="term"><span class="n">2</span> <span class="t">websites</span></span></span>
+        <span class="eq-step"><span class="op">&times;</span> <span class="term"><span class="n">3</span> <span class="t">models</span></span></span>
+        <span class="eq-step"><span class="op">=</span> <span class="term result"><span class="n">270</span> <span class="t">adaptation scenarios</span></span></span>
+      </p>
+      <p class="equation">
+        <span class="term"><span class="n">270</span> <span class="t">adaptations</span></span>
+        <span class="eq-step"><span class="op">&times;</span> <span class="term"><span class="n">6</span> <span class="t">experts</span></span></span>
+        <span class="eq-step"><span class="op">=</span> <span class="term result"><span class="n">1,620</span> <span class="t">blinded ratings</span></span></span>
+      </p>
+
+      <dl class="facts">
+        <div>
+          <dt>Websites</dt>
+          <dd>Kurly.com and LotteON.com, two high-traffic South Korean <span class="nowrap">e-commerce</span> sites with complex, dynamic pages</dd>
+        </div>
+        <div>
+          <dt>Models</dt>
+          <dd><span class="nowrap">Llama-4-Maverick</span>, <span class="nowrap">Gemini-2.5-Flash</span> and <span class="nowrap">Claude-Sonnet-4</span>, in the versions current in November 2025</dd>
+        </div>
+        <div>
+          <dt>Benchmark run</dt>
+          <dd>10 November 2025, one run per scenario</dd>
+        </div>
+        <div>
+          <dt>Reliability of the mean expert rating</dt>
+          <dd>Excellent, ICC(A,k) = 0.909, 95% CI <span class="nowrap">[0.89, 0.92]</span>; good for a single rater, ICC(A,1) = 0.624</dd>
+        </div>
+      </dl>
+      <p><a class="text-link" href="study.html#design">Study design in detail</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="finding">
+        <div class="prose">
+          <h2 id="finding-title">Main finding: <span class="nowrap">self-assessed</span> scores did not track expert ratings</h2>
+          <p>To the authors&rsquo; knowledge, the study is among the first to quantify the gap between AI <span class="nowrap">self-assessed</span> and expert-rated adaptation quality in a web adaptation context. Each model scored its own adaptations. The six experts rated before-and-after screenshots of the same 270 adaptations without knowing which model produced which. Across these adaptations, the correlation between the change in the <span class="nowrap">self-assessed</span> accessibility score (as a percentage of its baseline) and the mean expert rating was near zero (r&nbsp;=&nbsp;&minus;0.027, p&nbsp;=&nbsp;0.66), and the two rankings disagreed. The model that reported the largest gains was rated lowest by the experts, and the model that most often reported no change was rated highest. This pattern is consistent with self-evaluation bias. The finding suggests that AI self-scoring should complement, not replace, human evaluation.</p>
+          <p>The comparison is itself a reusable audit method. Any system that scores its own output can be audited the same way, by pairing each <span class="nowrap">self-assessed</span> score with blinded expert ratings of the same case and comparing the two by correlation and by sign agreement.</p>
+          <p>The study also found that the persona being adapted explained more of the variation in expert ratings than the choice of model. For teams building AI-driven adaptation systems, choosing which personas receive automated adaptation may therefore matter more than choosing among the models tested.</p>
+          <p><a class="text-link" href="study.html#finding">Results and limitations</a></p>
+        </div>
+
+        <figure class="ranks" aria-labelledby="ranks-caption">
+          <div class="ranks-grid">
+            <p class="ranks-head left" id="ranks-left">Ranked by the models&rsquo; own scores</p>
+            <ol class="ranks-list left" aria-labelledby="ranks-left">
+              <li class="is-key"><span class="name">Llama-4-Maverick</span> <span class="val">+0.90</span></li>
+              <li><span class="name">Gemini-2.5-Flash</span> <span class="val">&minus;0.22</span></li>
+              <li><span class="name">Claude-Sonnet-4</span> <span class="val">&minus;3.57</span></li>
+            </ol>
+            <p class="ranks-unit left">Mean self-assessed change in accessibility score (0&ndash;100 scale)</p>
+            <svg class="ranks-lines" viewBox="0 0 100 300" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+              <line x1="0" y1="150" x2="100" y2="50"/>
+              <line x1="0" y1="250" x2="100" y2="150"/>
+              <line class="key" x1="0" y1="50" x2="100" y2="250"/>
+            </svg>
+            <p class="ranks-head right" id="ranks-right">Ranked by blinded expert ratings</p>
+            <ol class="ranks-list right" aria-labelledby="ranks-right">
+              <li><span class="name">Gemini-2.5-Flash</span> <span class="val">0.64</span></li>
+              <li><span class="name">Claude-Sonnet-4</span> <span class="val">0.44</span></li>
+              <li class="is-key"><span class="name">Llama-4-Maverick</span> <span class="val">0.22</span></li>
+            </ol>
+            <p class="ranks-unit right">Mean expert rating (&minus;2 to +2 scale)</p>
+          </div>
+          <figcaption id="ranks-caption">The two rankings disagree. Llama-4-Maverick is first by its own scores and last by expert ratings; Gemini-2.5-Flash and Claude-Sonnet-4 each move up one place. Differences between models in expert ratings were small (Cohen&rsquo;s d from 0.18 to 0.38).</figcaption>
+        </figure>
+      </div>
+
+      <div class="note">
+        <h3 class="note-title">Scope</h3>
+        <p>PersonaLayer is a research benchmark. The study evaluated model behaviour and the validity of the benchmark, as a technical foundation for evaluating the models behind future adaptive systems. Whether the adaptations help people with disabilities was outside its scope. Testing this requires participatory evaluation with the communities concerned, which is a direction for future work.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="wrap">
+      <div class="prose">
+        <h2 id="citation-title">Authors and citation</h2>
+        <p>PersonaLayer was developed by Emirhan Aksu and Ali Mert Coygun as part of Emirhan Aksu&rsquo;s doctoral research at Hanyang University, supervised by Jieun Han. Emirhan Aksu is now at RMIT University Vietnam. The code, the 45-persona taxonomy and the benchmark results of all 270 scenarios are openly available on GitHub; the anonymized expert ratings are available from Emirhan Aksu on reasonable request.</p>
+        <p>To cite PersonaLayer, please use the dissertation.</p>
+        <p class="citation">Aksu, E. (2026). <i>The use of artificial intelligence in web interface evaluation and adaptation for personalized web experiences</i> [Ph.D. dissertation]. Hanyang University.</p>
+        <div class="actions">
+          <a class="btn btn-secondary" href="about.html#cite">BibTeX and author details</a>
+          <a class="btn btn-secondary" href="https://github.com/PersonaLayer">Source code on GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <h2>PersonaLayer</h2>
+      <p>An open-source research framework for adapting live web interfaces to UX personas with large language models.</p>
+      <p>To cite PersonaLayer, please use the <a href="about.html#cite">dissertation</a>.</p>
+    </div>
+    <div>
+      <h2>Pages</h2>
+      <ul>
+        <li><a href="personas.html">Personas</a></li>
+        <li><a href="study.html">Study</a></li>
+        <li><a href="tools.html">Tools</a></li>
+        <li><a href="about.html">About &amp; cite</a></li>
+        <li><a href="about.html#publications">Publications</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Source code</h2>
+      <ul>
+        <li><a href="https://github.com/PersonaLayer">PersonaLayer on GitHub</a></li>
+        <li><a href="https://github.com/PersonaLayer/PL_WebAssist">PL_WebAssist repository</a></li>
+        <li><a href="https://github.com/PersonaLayer/PL_WebEval">PL_WebEval repository</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Contact</h2>
+      <p>Emirhan Aksu<br><a href="mailto:emirhan.aksu@rmit.edu.vn">emirhan.aksu@rmit.edu.vn</a></p>
+    </div>
+  </div>
+  <div class="wrap footer-base">
+    <p>Code is released under the Apache License 2.0. Site text and figures &copy; 2025&ndash;2026 Emirhan Aksu. PersonaLayer was developed by Emirhan Aksu and Ali Mert Coygun. This site uses no cookies, analytics or third-party resources.</p>
+  </div>
+</footer>
+</body>
+</html>

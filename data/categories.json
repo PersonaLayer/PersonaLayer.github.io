@@ -1,0 +1,50 @@
+[
+  {
+    "code": "VA",
+    "name": "Visual Accessibility",
+    "short": "Visual Accessibility",
+    "count": 5
+  },
+  {
+    "code": "MA",
+    "name": "Motor & Navigation Support",
+    "short": "Motor & Navigation",
+    "count": 4
+  },
+  {
+    "code": "CA",
+    "name": "Cognitive & Neurodivergent UX",
+    "short": "Cognitive & Neurodivergent",
+    "count": 10
+  },
+  {
+    "code": "PA",
+    "name": "Personalization-Oriented Personas",
+    "short": "Personalization-Oriented",
+    "count": 8
+  },
+  {
+    "code": "BA",
+    "name": "Behavioral & Emotional UX",
+    "short": "Behavioral & Emotional",
+    "count": 13
+  },
+  {
+    "code": "HA",
+    "name": "Hearing & Media Accessibility",
+    "short": "Hearing & Media",
+    "count": 2
+  },
+  {
+    "code": "SA",
+    "name": "General Safety",
+    "short": "General Safety",
+    "count": 2
+  },
+  {
+    "code": "IA",
+    "name": "Input Style",
+    "short": "Input Style",
+    "count": 1
+  }
+]

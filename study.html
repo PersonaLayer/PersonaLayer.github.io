@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study design and results | PersonaLayer</title>
+<meta name="description" content="270 adaptation scenarios, 3 language models and 1,620 blinded expert ratings. The models&rsquo; self-assessed scores did not track the expert ratings, which suggests that AI self-scoring should complement, not replace, human evaluation.">
+<link rel="canonical" href="https://personalayer.github.io/study.html">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11151b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PersonaLayer">
+<meta property="og:title" content="Study design and results | PersonaLayer">
+<meta property="og:description" content="270 adaptation scenarios, 45 personas, 2 websites, 3 models and 1,620 blinded expert ratings. The models' self-assessed scores did not track the expert ratings, which suggests that AI self-scoring should complement, not replace, human evaluation.">
+<meta property="og:url" content="https://personalayer.github.io/study.html">
+<meta property="og:image" content="https://personalayer.github.io/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PersonaLayer: adapting live web interfaces to UX personas with large language models. 45 personas, 270 adaptation scenarios, 1,620 blinded expert ratings.">
+<meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.classList.add('js');</script>
+<script src="assets/js/main.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="m-bg" width="32" height="32" rx="7"/><rect class="m-bar" x="6" y="7" width="15" height="5" rx="1.5" opacity=".6"/><rect class="m-bar" x="8.5" y="13.5" width="15" height="5" rx="1.5" opacity=".8"/><rect class="m-bar" x="11" y="20" width="15" height="5" rx="1.5"/></svg>
+      <span>PersonaLayer</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"><span class="nav-toggle-icon" aria-hidden="true"></span>Menu</button>
+    <nav id="primary-nav" class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="personas.html">Personas</a></li>
+        <li><a href="study.html" aria-current="page">Study</a></li>
+        <li><a href="tools.html">Tools</a></li>
+        <li><a href="about.html">About &amp; cite</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <div class="page-head">
+    <div class="wrap">
+      <h1>The study</h1>
+      <p class="lead">The study benchmarked three large language models on 270 adaptation scenarios and compared their <span class="nowrap">self-assessed</span> scores with 1,620 blinded expert ratings. In November 2025, the models adapted two live <span class="nowrap">e-commerce</span> websites for each of the 45 personas, and each model scored its own adaptations. The adaptations were applied only in the researchers&rsquo; own browser sessions, and the websites themselves were not changed. Six UX and UI experts then rated every adaptation without knowing which model had made it. This page summarizes the design and results of the study, which are reported in full in Chapter 3 of the <a href="about.html#cite">dissertation</a>.</p>
+    </div>
+  </div>
+
+  <div class="wrap doc">
+    <nav class="toc" aria-label="On this page">
+      <details open>
+        <summary>On this page</summary>
+        <ol>
+          <li><a href="#questions">Research questions</a></li>
+          <li><a href="#design">Design</a></li>
+          <li><a href="#measures">Measures</a></li>
+          <li><a href="#self-assessment">What the models reported</a></li>
+          <li><a href="#experts">What the experts rated</a></li>
+          <li><a href="#finding">Main finding</a></li>
+          <li><a href="#practice">What it means for practice</a></li>
+          <li><a href="#pilot">Feasibility pilot</a></li>
+          <li><a href="#limitations">Limitations and future work</a></li>
+          <li><a href="#data">Data availability</a></li>
+        </ol>
+      </details>
+    </nav>
+    <script>(function(d){if(d&&window.matchMedia('(max-width: 63.99em)').matches)d.open=false;})(document.querySelector('.toc details'));</script>
+
+    <div class="doc-body">
+
+      <section id="questions">
+        <h2 id="questions-title">Research questions</h2>
+        <p>The study was designed to answer three questions.</p>
+        <ol>
+          <li>How do the three models differ in the size and stability of the changes in their <span class="nowrap">self-assessed</span> scores when they apply persona-informed adaptations to the two websites?</li>
+          <li>How do these adaptations change the <span class="nowrap">self-assessed</span> accessibility scores across the 45 personas?</li>
+          <li>How do experts rate the adaptations, judging from before-and-after screenshots, and how well do their ratings agree with the <span class="nowrap">self-assessed</span> accessibility scores?</li>
+        </ol>
+      </section>
+
+      <section id="design">
+        <h2 id="design-title">Design</h2>
+        <p>The open-source <a href="tools.html#pl-webeval">PL_WebEval</a> tool tested every persona on every website with every model, in a fully automated pipeline.</p>
+        <dl class="spec">
+          <div>
+            <dt>Websites</dt>
+            <dd>Kurly.com and LotteON.com, two high-traffic, dynamic <span class="nowrap">e-commerce</span> websites in South Korea. Their complex pages and heavy use of JavaScript made them a challenging and realistic test.</dd>
+          </div>
+          <div>
+            <dt>Models</dt>
+            <dd><code>meta-llama/llama-4-maverick</code>, <code>google/gemini-2.5-flash</code> and <code>anthropic/claude-sonnet-4</code>, accessed through the OpenRouter API and current at the time of testing. This site calls them <span class="nowrap">Llama-4-Maverick</span>, <span class="nowrap">Gemini-2.5-Flash</span> and <span class="nowrap">Claude-Sonnet-4</span>.</dd>
+          </div>
+          <div>
+            <dt>Personas</dt>
+            <dd>All <a href="personas.html">45 personas</a>.</dd>
+          </div>
+          <div>
+            <dt>Scenarios</dt>
+            <dd>45 personas &times; 2 websites &times; 3 models = 270. In each scenario one model did every step, from analysing the page to generating the adaptation.</dd>
+          </div>
+          <div>
+            <dt>Runs</dt>
+            <dd>One generation per scenario with near-deterministic decoding settings, in headless Chromium, on 10 November 2025. About 6 million tokens in total. All runs completed.</dd>
+          </div>
+        </dl>
+        <p>In five <span class="nowrap">Claude-Sonnet-4</span> scenarios, the adapted page could not be scored by the pipeline. These cases were kept with zero change rather than excluded, and the experts rated their adapted screenshots in the usual way. They are therefore counted among the 182 no-change cases in the analyses below, so <span class="nowrap">Claude-Sonnet-4</span>&rsquo;s mean delta and its number of unchanged scores should be read with this in mind.</p>
+      </section>
+
+      <section id="measures">
+        <h2 id="measures-title">Measures</h2>
+        <p>Every adaptation was assessed in two ways, by the model that made it and by six blinded experts, so that the two could be compared directly.</p>
+
+        <h3 id="self-scores-title"><span class="nowrap">Self-assessed</span> scores</h3>
+        <p>For each scenario, the model that made the adaptation scored the page before and after on three scales from 0 to 100:</p>
+        <ul>
+          <li><strong>Accessibility</strong>: a composite proxy for WCAG 2.2 compliance, covering ARIA labels, contrast ratios, landmarks and keyboard navigation.</li>
+          <li><strong>Text readability</strong>: based on font size, line height, spacing and dyslexia-friendly features.</li>
+          <li><strong>Visual complexity</strong>: a heuristic based on element density and the ratio of interactive elements.</li>
+        </ul>
+        <p>The change (delta) is the adapted score minus the baseline score. For visual complexity it is the baseline minus the adapted score, so a positive delta always means that the model judged the page improved.</p>
+        <div class="note">
+          <h4 class="note-title"><span class="nowrap">Self-assessed</span> scores, not independent accessibility measurements</h4>
+          <p>Each model scored its own adaptations by design, to test whether current models can serve as their own evaluators. No independent tool such as Lighthouse or WAVE was used, so the scores record what each model said about its own work, and the study treats them that way.</p>
+        </div>
+
+        <h3 id="expert-method-title">Expert ratings</h3>
+        <p>Six experts, each with 5 to 18 years of experience, rated all 270 adaptations, giving 1,620 ratings. For each persona and website they saw the baseline screenshot next to the three adapted screenshots. The adapted versions were labelled Model&nbsp;1 to Model&nbsp;3 in random order, and the experts did not know which model had produced which. They also had the list of personas with their descriptions and recommended actions.</p>
+        <p>Each adaptation was rated on a five-point scale:</p>
+        <ul>
+          <li><strong>&minus;2</strong>: completely broken</li>
+          <li><strong>&minus;1</strong>: partially broken</li>
+          <li><strong>0</strong>: no visible change</li>
+          <li><strong>+1</strong>: slight improvement</li>
+          <li><strong>+2</strong>: clear improvement</li>
+        </ul>
+        <p>Ratings were collected with an online form. Sessions took 73 minutes on average (range 38 to 126). None of the six experts had taken part in building the personas, which kept the expert evaluation independent.</p>
+
+        <figure class="figure narrow">
+          <img class="frame" src="assets/img/expert-rating-form-block.png" width="645" height="363" loading="lazy" decoding="async" alt="Screenshot of one section of an online rating form, headed 01. Low Vision. A grid has rows Model 1, Model 2 and Model 3 and five answer columns: -2 Completely Broken, -1 A bit Broken, 0 No (Visible) Change, +1 A bit Improvement, +2 Good Improvement.">
+          <figcaption>Part of the blinded expert rating form. For each persona, experts rated three adapted versions, labelled Model 1 to Model 3, on a five-point scale from &minus;2 (completely broken) to +2 (clear improvement). <a href="assets/img/expert-rating-form.png">Open a larger form screenshot with two persona sections</a>.</figcaption>
+        </figure>
+
+        <div class="table-block compact">
+          <p class="table-title" id="panel-caption">Expert panel</p>
+          <div class="table-scroll" role="region" aria-labelledby="panel-caption" tabindex="0">
+          <table aria-labelledby="panel-caption">
+            <thead>
+              <tr><th scope="col">Role</th><th scope="col" class="num">Years of experience</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Full stack developer</th><td class="num">15</td></tr>
+              <tr><th scope="row">UX/UI designer</th><td class="num">18</td></tr>
+              <tr><th scope="row">UX researcher</th><td class="num">5</td></tr>
+              <tr><th scope="row">UX researcher</th><td class="num">7</td></tr>
+              <tr><th scope="row">Front-end developer</th><td class="num">9</td></tr>
+              <tr><th scope="row">Web developer</th><td class="num">6</td></tr>
+            </tbody>
+          </table>
+          </div>
+        </div>
+
+        <p>The mean of the six ratings was highly reliable. The average-measures intraclass correlation was ICC(A,k)&nbsp;=&nbsp;0.909 (95% CI <span class="nowrap">[0.89, 0.92]</span>) overall, 0.930 for Kurly and 0.878 for LotteON, all in the excellent range under Cicchetti&rsquo;s guidelines. Single-rater reliability was good (ICC(A,1)&nbsp;=&nbsp;0.624, 95% CI <span class="nowrap">[0.57, 0.67]</span>), as is typical for subjective ratings of interface quality, although individual experts sometimes rated the same adaptation differently. The panel was intentionally small, chosen for depth of expertise rather than to represent a population, and every expert rated every adaptation.</p>
+      </section>
+
+      <section id="self-assessment">
+        <h2 id="self-title">What the models reported</h2>
+        <p>The benchmark showed a distinct self-scoring pattern for each of the three models. All three most often left their accessibility self-score unchanged, but to different degrees. <span class="nowrap">Gemini-2.5-Flash</span> did so in 74 of its 90 scenarios (82.22%), <span class="nowrap">Claude-Sonnet-4</span> in 56 and <span class="nowrap">Llama-4-Maverick</span> in 52. <span class="nowrap">Llama-4-Maverick</span> reported gains most often (29 of 90 scenarios, 32.22%). <span class="nowrap">Claude-Sonnet-4</span> reported the most declines and the largest ones. Of its 90 scores, 29 fell and only 5 rose. Its steepest fall was 47 points, and its mean accessibility delta was &minus;3.57.</p>
+
+        <div class="table-block">
+          <p class="table-title" id="self-caption">Mean <span class="nowrap">self-assessed</span> change by model</p>
+          <p class="table-note" id="self-caption-note">Mean across 90 persona&ndash;site combinations per model. Each score was given by the model that made the adaptation.</p>
+          <div class="table-scroll" role="region" aria-labelledby="self-caption" tabindex="0">
+          <table class="model-rows" aria-labelledby="self-caption" aria-describedby="self-caption-note">
+            <thead>
+              <tr>
+                <th scope="col">Model</th>
+                <th scope="col" class="num">Accessibility delta</th>
+                <th scope="col" class="num">Readability delta</th>
+                <th scope="col" class="num">Visual complexity delta</th>
+                <th scope="col" class="num">Share with positive accessibility delta</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row"><span class="nowrap">Llama-4-Maverick</span></th><td class="num">+0.90</td><td class="num">+0.89</td><td class="num">+1.90</td><td class="num">32.22%</td></tr>
+              <tr><th scope="row"><span class="nowrap">Gemini-2.5-Flash</span></th><td class="num">&minus;0.22</td><td class="num">&minus;0.11</td><td class="num">+1.38</td><td class="num">7.78%</td></tr>
+              <tr><th scope="row"><span class="nowrap">Claude-Sonnet-4</span></th><td class="num">&minus;3.57</td><td class="num">&minus;3.90</td><td class="num">+1.03</td><td class="num">5.56%</td></tr>
+            </tbody>
+          </table>
+          </div>
+        </div>
+
+        <p>These results are descriptive. Each scenario ran once, and most non-zero deltas were switches between two score values typical of each model (for example 65 and 72 for <span class="nowrap">Claude-Sonnet-4</span>, 75 and 85 for <span class="nowrap">Gemini-2.5-Flash</span>, 82 and 85 for <span class="nowrap">Llama-4-Maverick</span>). A delta may therefore partly reflect variation between a model&rsquo;s scoring calls rather than a change in the page.</p>
+      </section>
+
+      <section id="experts">
+        <h2 id="experts-title">What the experts rated</h2>
+        <p>The blinded expert ratings give an independent, human view of adaptation quality. Experts rated <span class="nowrap">Gemini-2.5-Flash</span> highest, <span class="nowrap">Claude-Sonnet-4</span> second and <span class="nowrap">Llama-4-Maverick</span> lowest. Overall, 44% of ratings were positive, 41% saw no visible change and 16% judged the adaptation partially or completely broken. The mean rating was slightly positive, at 0.43 on the &minus;2 to +2 scale.</p>
+
+        <div class="table-block">
+          <p class="table-title" id="expert-caption">Mean expert rating by model and website</p>
+          <p class="table-note" id="expert-caption-note">Scale from &minus;2 (completely broken) to +2 (clear improvement). Standard deviation in brackets.</p>
+          <div class="table-scroll" role="region" aria-labelledby="expert-caption" tabindex="0">
+          <table class="model-rows" aria-labelledby="expert-caption" aria-describedby="expert-caption-note">
+            <thead>
+              <tr><th scope="col">Model</th><th scope="col" class="num">Kurly</th><th scope="col" class="num">LotteON</th><th scope="col" class="num">Overall</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row"><span class="nowrap">Gemini-2.5-Flash</span></th><td class="num">0.76 (1.07)</td><td class="num">0.53 (0.95)</td><td class="num">0.64 (1.02)</td></tr>
+              <tr><th scope="row"><span class="nowrap">Claude-Sonnet-4</span></th><td class="num">0.38 (1.40)</td><td class="num">0.50 (1.32)</td><td class="num">0.44 (1.36)</td></tr>
+              <tr><th scope="row"><span class="nowrap">Llama-4-Maverick</span></th><td class="num">0.32 (0.94)</td><td class="num">0.12 (0.79)</td><td class="num">0.22 (0.88)</td></tr>
+            </tbody>
+            <tfoot>
+              <tr><th scope="row">All models</th><td class="num">0.49</td><td class="num">0.38</td><td class="num">0.43</td></tr>
+            </tfoot>
+          </table>
+          </div>
+        </div>
+
+        <div class="table-block">
+          <p class="table-title" id="dist-caption">Distribution of expert ratings</p>
+          <p class="table-note" id="dist-caption-note">540 ratings per model (90 adaptations &times; 6 experts).</p>
+          <div class="table-scroll" role="region" aria-labelledby="dist-caption" tabindex="0">
+          <table class="model-rows" aria-labelledby="dist-caption" aria-describedby="dist-caption-note">
+            <thead>
+              <tr><th scope="col">Model</th><th scope="col" class="num">Positive (+1, +2)</th><th scope="col" class="num">No visible change (0)</th><th scope="col" class="num">Negative (&minus;1, &minus;2)</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row"><span class="nowrap">Gemini-2.5-Flash</span></th><td class="num">283 (52%)</td><td class="num">199 (37%)</td><td class="num">58 (11%)</td></tr>
+              <tr><th scope="row"><span class="nowrap">Claude-Sonnet-4</span></th><td class="num">288 (53%)</td><td class="num">121 (22%)</td><td class="num">131 (24%)</td></tr>
+              <tr><th scope="row"><span class="nowrap">Llama-4-Maverick</span></th><td class="num">136 (25%)</td><td class="num">340 (63%)</td><td class="num">64 (12%)</td></tr>
+            </tbody>
+            <tfoot>
+              <tr><th scope="row">All models</th><td class="num">707 (44%)</td><td class="num">660 (41%)</td><td class="num">253 (16%)</td></tr>
+            </tfoot>
+          </table>
+          </div>
+        </div>
+
+        <p>A linear mixed-effects model, with persona as a random intercept, found all three differences between models statistically significant, and all survive Bonferroni correction. The effects are small. The contrast between <span class="nowrap">Gemini-2.5-Flash</span> and <span class="nowrap">Llama-4-Maverick</span> is the largest and the most secure; the two contrasts involving <span class="nowrap">Claude-Sonnet-4</span> should be read with more caution.</p>
+
+        <div class="table-block narrow">
+          <p class="table-title" id="contrast-caption">Differences in expert rating between models</p>
+          <p class="table-note" id="contrast-caption-note">Linear mixed-effects model. Difference in points on the &minus;2 to +2 scale.</p>
+          <div class="table-scroll" role="region" aria-labelledby="contrast-caption" tabindex="0">
+          <table aria-labelledby="contrast-caption" aria-describedby="contrast-caption-note">
+            <thead>
+              <tr><th scope="col">Comparison</th><th scope="col" class="num">Difference</th><th scope="col" class="num">Cohen&rsquo;s d</th><th scope="col" class="num">p</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row"><span class="nowrap">Gemini-2.5-Flash</span> vs <span class="nowrap">Llama-4-Maverick</span></th><td class="num">+0.420</td><td class="num">0.38</td><td class="num">&lt; 0.001</td></tr>
+              <tr><th scope="row"><span class="nowrap">Claude-Sonnet-4</span> vs <span class="nowrap">Llama-4-Maverick</span></th><td class="num">+0.217</td><td class="num">0.20</td><td class="num">&lt; 0.001</td></tr>
+              <tr><th scope="row"><span class="nowrap">Gemini-2.5-Flash</span> vs <span class="nowrap">Claude-Sonnet-4</span></th><td class="num">+0.204</td><td class="num">0.18</td><td class="num">&lt; 0.001</td></tr>
+            </tbody>
+          </table>
+          </div>
+        </div>
+
+        <h3 id="persona-variance-title">Persona mattered more than model</h3>
+        <p>Persona variance (0.266) was the largest modelled source of variation. Model and website together explained 2.6% of the variance in ratings (marginal R&sup2;&nbsp;=&nbsp;0.026); adding persona raised this to 23.7% (conditional R&sup2;&nbsp;=&nbsp;0.237). Most of the variance remains unexplained. No expert was systematically stricter or more generous than the rest (expert variance about 1% of rating variance), although individual experts sometimes rated the same adaptation differently. Ratings for LotteON were 0.104 points lower than for Kurly on average (p&nbsp;=&nbsp;0.033).</p>
+      </section>
+
+      <section id="finding">
+        <h2 id="finding-title">Main finding: <span class="nowrap">self-assessed</span> scores did not track expert ratings</h2>
+        <p>To the authors&rsquo; knowledge, the study is among the first to quantify the gap between AI <span class="nowrap">self-assessed</span> and expert-rated adaptation quality in a web adaptation context. Across the 270 scenarios, the correlation between the change in <span class="nowrap">self-assessed</span> accessibility (expressed as a percentage of each baseline) and the mean expert rating was near zero and not statistically significant (r&nbsp;=&nbsp;&minus;0.027, p&nbsp;=&nbsp;0.66, r&sup2;&nbsp;=&nbsp;0.001). Because 182 of the 270 cases had exactly zero change, the distribution is zero-inflated and the Pearson value is sensitive to the relatively small number of non-zero cases. A rank correlation agreed that there is no broad association (Spearman &rho;&nbsp;=&nbsp;&minus;0.06). These correlation analyses were exploratory and not corrected for multiple comparisons.</p>
+        <p>The model rankings disagreed. The model ranked first by its own scores was ranked last by the experts. By <span class="nowrap">self-assessed</span> accessibility delta the order was <span class="nowrap">Llama-4-Maverick</span>, <span class="nowrap">Gemini-2.5-Flash</span>, <span class="nowrap">Claude-Sonnet-4</span>. By expert rating it was <span class="nowrap">Gemini-2.5-Flash</span>, <span class="nowrap">Claude-Sonnet-4</span>, <span class="nowrap">Llama-4-Maverick</span>. In this study, choosing a model by its <span class="nowrap">self-assessed</span> scores would have moved away from the quality that the experts perceived, not towards it.</p>
+
+        <figure class="ranks" aria-labelledby="study-ranks-caption">
+          <div class="ranks-grid">
+            <p class="ranks-head left" id="study-ranks-left">Ranked by the models&rsquo; own scores</p>
+            <ol class="ranks-list left" aria-labelledby="study-ranks-left">
+              <li class="is-key"><span class="name">Llama-4-Maverick</span> <span class="val">+0.90</span></li>
+              <li><span class="name">Gemini-2.5-Flash</span> <span class="val">&minus;0.22</span></li>
+              <li><span class="name">Claude-Sonnet-4</span> <span class="val">&minus;3.57</span></li>
+            </ol>
+            <p class="ranks-unit left">Mean self-assessed change in accessibility score (0&ndash;100 scale)</p>
+            <svg class="ranks-lines" viewBox="0 0 100 300" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+              <line x1="0" y1="150" x2="100" y2="50"/>
+              <line x1="0" y1="250" x2="100" y2="150"/>
+              <line class="key" x1="0" y1="50" x2="100" y2="250"/>
+            </svg>
+            <p class="ranks-head right" id="study-ranks-right">Ranked by blinded expert ratings</p>
+            <ol class="ranks-list right" aria-labelledby="study-ranks-right">
+              <li><span class="name">Gemini-2.5-Flash</span> <span class="val">0.64</span></li>
+              <li><span class="name">Claude-Sonnet-4</span> <span class="val">0.44</span></li>
+              <li class="is-key"><span class="name">Llama-4-Maverick</span> <span class="val">0.22</span></li>
+            </ol>
+            <p class="ranks-unit right">Mean expert rating (&minus;2 to +2 scale)</p>
+          </div>
+          <figcaption id="study-ranks-caption">The automated-to-expert paradox. Model rankings by self-assessed accessibility delta (left) and by independent expert rating (right). The model with the highest self-assessed gains is rated lowest by experts, and the most conservative model is rated highest. The same values are in the table below.</figcaption>
+        </figure>
+
+        <div class="table-block narrow">
+          <p class="table-title" id="rank-caption">Model rankings by the two measures</p>
+          <div class="table-scroll" role="region" aria-labelledby="rank-caption" tabindex="0">
+          <table aria-labelledby="rank-caption">
+            <thead>
+              <tr><th scope="col">Rank</th><th scope="col">By <span class="nowrap">self-assessed</span> accessibility delta</th><th scope="col">By mean expert rating</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">1</th><td><span class="nowrap">Llama-4-Maverick</span> (+0.90)</td><td><span class="nowrap">Gemini-2.5-Flash</span> (0.64)</td></tr>
+              <tr><th scope="row">2</th><td><span class="nowrap">Gemini-2.5-Flash</span> (&minus;0.22)</td><td><span class="nowrap">Claude-Sonnet-4</span> (0.44)</td></tr>
+              <tr><th scope="row">3</th><td><span class="nowrap">Claude-Sonnet-4</span> (&minus;3.57)</td><td><span class="nowrap">Llama-4-Maverick</span> (0.22)</td></tr>
+            </tbody>
+          </table>
+          </div>
+        </div>
+
+        <h3 id="signs-title">Did the direction of change agree?</h3>
+        <p>Each scenario was also classified by the direction of its <span class="nowrap">self-assessed</span> change and by the sign of its mean expert rating. A positive mean expert rating was the most common outcome in every <span class="nowrap">self-assessed</span> category, so a positive <span class="nowrap">self-assessed</span> delta did not make a positive expert rating more likely. The experts also saw improvements that the self-scores missed. Of the 182 scenarios with no <span class="nowrap">self-assessed</span> change, 102 received a positive mean expert rating. The association between the two classifications was statistically significant but weak (&chi;&sup2;(4)&nbsp;=&nbsp;12.07, p&nbsp;=&nbsp;0.017, Cram&eacute;r&rsquo;s V&nbsp;=&nbsp;0.150).</p>
+
+        <div class="table-block narrow">
+          <p class="table-title" id="sign-caption"><span class="nowrap">Self-assessed</span> direction against expert sign</p>
+          <p class="table-note" id="sign-caption-note">Number of scenarios (270 in total).</p>
+          <div class="table-scroll" role="region" aria-labelledby="sign-caption" tabindex="0">
+          <table aria-labelledby="sign-caption" aria-describedby="sign-caption-note">
+            <thead>
+              <tr><th scope="col"><span class="nowrap">Self-assessed</span> change</th><th scope="col" class="num">Expert negative</th><th scope="col" class="num">Expert no change</th><th scope="col" class="num">Expert positive</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Negative (47)</th><td class="num">13</td><td class="num">6</td><td class="num">28</td></tr>
+              <tr><th scope="row">No change (182)</th><td class="num">21</td><td class="num">59</td><td class="num">102</td></tr>
+              <tr><th scope="row">Positive (41)</th><td class="num">8</td><td class="num">12</td><td class="num">21</td></tr>
+            </tbody>
+          </table>
+          </div>
+        </div>
+
+        <h3 id="interpretation-title">How to read this result</h3>
+        <p>The pattern is consistent with self-evaluation bias, but it is not simple self-flattery. <span class="nowrap">Claude-Sonnet-4</span> gave its own adaptations the lowest self-scores and was still rated above <span class="nowrap">Llama-4-Maverick</span> by the experts. The general issue is that self-scores and expert judgement did not correspond.</p>
+        <p>The design cannot separate a model&rsquo;s bias towards its own output from model-specific calibration or from general unreliability of AI proxy scores; the models also gave different baseline scores to the same unmodified pages. The result is a finding about AI <span class="nowrap">self-assessed</span> scores. It is not a finding about automated accessibility tools such as Lighthouse or WAVE, which were not used. The results give an empirical basis for future tests that use cross-model scoring or independent tools to separate these explanations.</p>
+        <p>The divergence may also partly reflect what each measure can register. The accessibility score covers non-visual properties such as ARIA labels and keyboard navigation, whereas the experts rated static screenshots; 63% of the expert ratings of <span class="nowrap">Llama-4-Maverick</span>&rsquo;s adaptations were &ldquo;no visible change&rdquo;.</p>
+      </section>
+
+      <section id="practice">
+        <h2 id="practice-title">What it means for practice</h2>
+        <h3 id="audit-title">A reusable audit for self-scoring systems</h3>
+        <p>The comparison used in this study can be applied to any system that scores its own output:</p>
+        <ol class="steps">
+          <li>Record the system&rsquo;s <span class="nowrap">self-assessed</span> score for each case.</li>
+          <li>Have experts rate the same cases without knowing which system or model produced them.</li>
+          <li>Compare the two by correlation and by sign agreement, which shows whether a positive self-score goes with a positive expert rating.</li>
+        </ol>
+        <p>Where the two diverge, as they did here, the self-scores are not a sound basis for ranking models or for reporting quality. Automated benchmarking remains useful as a scalable first pass, combined with expert evaluation to judge quality.</p>
+
+        <h3 id="implications-title">Implications for adaptation systems</h3>
+        <ul>
+          <li>Treat positive <span class="nowrap">self-assessed</span> changes as signals for human review, not as confirmed improvements.</li>
+          <li>Choosing which personas receive automated adaptation may matter more than choosing among the models tested.</li>
+          <li>For live use, prefer models that show restraint. In this study, <span class="nowrap">Gemini-2.5-Flash</span>, which most often left its accessibility self-score unchanged, was rated higher than <span class="nowrap">Claude-Sonnet-4</span>, whose adaptations were rated partially or completely broken about twice as often (24% against 11% of ratings).</li>
+          <li>Benchmark on websites of varying page complexity. The size of the changes differed between the two sites, so a single-site benchmark can overstate or understate what a model does in general.</li>
+        </ul>
+      </section>
+
+      <section id="pilot">
+        <h2 id="pilot-title">Feasibility pilot of PL_WebAssist</h2>
+        <p>A small pilot checked whether <a href="tools.html#pl-webassist">PL_WebAssist</a> produced noticeable changes in live browsing. Ten participants each chose one persona, applied adaptations to Kurly.com with each of the three models (labelled Model&nbsp;1 to Model&nbsp;3), browsed freely for one to two minutes per model without set tasks, and rated how well the adaptation worked on a scale from 1 (did not work at all) to 5 (worked great). The adaptations were applied only in the browser each participant used, and Kurly.com itself was not changed.</p>
+        <p>The pilot indicates that the extension can be used on a live website. A Friedman test found no significant difference between the models (&chi;&sup2;(2)&nbsp;=&nbsp;1.40, p&nbsp;=&nbsp;0.50, Kendall&rsquo;s W&nbsp;=&nbsp;0.07). The pilot was a feasibility check, not a confirmatory test, so it supports no conclusion about differences between models or about effectiveness for users.</p>
+      </section>
+
+      <section id="limitations">
+        <h2 id="limitations-title">Limitations and future work</h2>
+        <p>The study evaluated model behaviour and the validity of the benchmark. Its limitations also show where future work can extend it.</p>
+        <ul>
+          <li>The automated scores were given by the model that made each adaptation, a deliberate setup to test whether current models can serve as their own evaluators. No independent tool such as Lighthouse or WAVE was used, and future work can add such tools alongside the model scores.</li>
+          <li>Experts rated static before-and-after screenshots, which mainly show visual changes. Keyboard operation and dynamic behaviour were not assessed, and interactive evaluation can add them.</li>
+          <li>Each scenario ran once, as in real use, where each user receives one adaptation. The stability of results over repeated runs is therefore unknown, and repeated runs in future replications can measure it.</li>
+          <li>Five <span class="nowrap">Claude-Sonnet-4</span> scenarios (1.9% of the 270) without valid adapted scores were counted as zero change. This affects <span class="nowrap">Claude-Sonnet-4</span>&rsquo;s mean delta and the correlation and sign analyses, but not the expert ratings.</li>
+          <li>The study covers two South Korean <span class="nowrap">e-commerce</span> websites and three model versions at one point in time (November 2025), with six experts and ten pilot participants. The results may not hold for other sites, models or versions. Because new models, websites and persona sets can be added to PL_WebEval without redesigning the pipeline, broader replication can test how far the results extend.</li>
+          <li>Adaptations were not compared with generic alternatives such as a high-contrast override or an accessibility overlay. Such a comparison would help isolate the specific value of persona-informed adaptation in future work.</li>
+          <li>The personas were not co-designed with people who have the disabilities represented, and future versions would benefit from such co-design. About one-third of them have needs, such as semantic HTML repair, screen-reader semantics or media alternatives, that extend beyond what PersonaLayer&rsquo;s CSS and JavaScript adaptations are best suited to, and future analyses can report results for these personas separately.</li>
+          <li>The expert panel comprised experienced UX and UI practitioners and did not include accessibility specialists or end users with disabilities. Future evaluations can add these perspectives.</li>
+          <li>The mixed-effects model may understate standard errors. The <span class="nowrap">Gemini-2.5-Flash</span> and <span class="nowrap">Llama-4-Maverick</span> contrast is the most secure of the three.</li>
+          <li>The study did not test whether the adaptations help people with disabilities. That would require participatory evaluation with the communities concerned and remains future work.</li>
+        </ul>
+      </section>
+
+      <section id="data">
+        <h2 id="data-title">Data availability</h2>
+        <p>The source code of PL_WebEval and PL_WebAssist and the 45-persona taxonomy are openly available in the <a href="https://github.com/PersonaLayer">PersonaLayer GitHub repositories</a>. The benchmark results of all 270 scenarios are openly available in the <a href="https://github.com/PersonaLayer/PL_WebEval/tree/main/study_data">study_data folder of the PL_WebEval repository</a>. The anonymized expert ratings are available from the authors on reasonable request, by email to <a href="mailto:emirhan.aksu@rmit.edu.vn">Emirhan Aksu</a>. The pilot ratings are reported in full in Chapter 3 of the <a href="about.html#cite">dissertation</a>.</p>
+        <p>All participants gave informed consent, no personally identifiable information was collected, and participants could withdraw at any time. The automated evaluation accessed only publicly available page content and did not extract or store personal data from the websites.</p>
+      </section>
+
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <h2>PersonaLayer</h2>
+      <p>An open-source research framework for adapting live web interfaces to UX personas with large language models.</p>
+      <p>To cite PersonaLayer, please use the <a href="about.html#cite">dissertation</a>.</p>
+    </div>
+    <div>
+      <h2>Pages</h2>
+      <ul>
+        <li><a href="personas.html">Personas</a></li>
+        <li><a href="study.html">Study</a></li>
+        <li><a href="tools.html">Tools</a></li>
+        <li><a href="about.html">About &amp; cite</a></li>
+        <li><a href="about.html#publications">Publications</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Source code</h2>
+      <ul>
+        <li><a href="https://github.com/PersonaLayer">PersonaLayer on GitHub</a></li>
+        <li><a href="https://github.com/PersonaLayer/PL_WebAssist">PL_WebAssist repository</a></li>
+        <li><a href="https://github.com/PersonaLayer/PL_WebEval">PL_WebEval repository</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Contact</h2>
+      <p>Emirhan Aksu<br><a href="mailto:emirhan.aksu@rmit.edu.vn">emirhan.aksu@rmit.edu.vn</a></p>
+    </div>
+  </div>
+  <div class="wrap footer-base">
+    <p>Code is released under the Apache License 2.0. Site text and figures &copy; 2025&ndash;2026 Emirhan Aksu. PersonaLayer was developed by Emirhan Aksu and Ali Mert Coygun. This site uses no cookies, analytics or third-party resources.</p>
+  </div>
+</footer>
+</body>
+</html>

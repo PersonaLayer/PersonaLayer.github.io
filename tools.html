@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tools: PL_WebAssist and PL_WebEval | PersonaLayer</title>
+<meta name="description" content="PL_WebAssist adapts web pages to UX personas in Chrome. PL_WebEval benchmarks the adaptations on live websites. How to install and use both open-source tools.">
+<link rel="canonical" href="https://personalayer.github.io/tools.html">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11151b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PersonaLayer">
+<meta property="og:title" content="Tools: PL_WebAssist and PL_WebEval | PersonaLayer">
+<meta property="og:description" content="PL_WebAssist applies persona-driven adaptations in Chrome. PL_WebEval benchmarks them on live websites. Both are open source under the Apache License 2.0.">
+<meta property="og:url" content="https://personalayer.github.io/tools.html">
+<meta property="og:image" content="https://personalayer.github.io/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PersonaLayer: adapting live web interfaces to UX personas with large language models. 45 personas, 270 adaptation scenarios, 1,620 blinded expert ratings.">
+<meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.classList.add('js');</script>
+<script src="assets/js/main.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="m-bg" width="32" height="32" rx="7"/><rect class="m-bar" x="6" y="7" width="15" height="5" rx="1.5" opacity=".6"/><rect class="m-bar" x="8.5" y="13.5" width="15" height="5" rx="1.5" opacity=".8"/><rect class="m-bar" x="11" y="20" width="15" height="5" rx="1.5"/></svg>
+      <span>PersonaLayer</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"><span class="nav-toggle-icon" aria-hidden="true"></span>Menu</button>
+    <nav id="primary-nav" class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="personas.html">Personas</a></li>
+        <li><a href="study.html">Study</a></li>
+        <li><a href="tools.html" aria-current="page">Tools</a></li>
+        <li><a href="about.html">About &amp; cite</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <div class="page-head">
+    <div class="wrap">
+      <h1>Tools</h1>
+      <p class="lead">PersonaLayer provides two open-source tools that use large language models to adapt live web pages to UX personas. PL_WebAssist applies adaptations in your own browser, in real time. PL_WebEval runs them in batches in its own headless browser and records the results for benchmarking. Both reach language models through the OpenRouter API and are released under the Apache License 2.0.</p>
+    </div>
+  </div>
+
+  <div class="wrap doc">
+    <nav class="toc" aria-label="On this page">
+      <details open>
+        <summary>On this page</summary>
+        <ol>
+          <li><a href="#pl-webassist">PL_WebAssist</a></li>
+          <li><a href="#webassist-install">Install PL_WebAssist</a></li>
+          <li><a href="#webassist-privacy">Privacy, costs and permissions</a></li>
+          <li><a href="#pl-webeval">PL_WebEval</a></li>
+          <li><a href="#webeval-install">Install PL_WebEval</a></li>
+          <li><a href="#webeval-run">Run an evaluation</a></li>
+          <li><a href="#webeval-output">Output files</a></li>
+          <li><a href="#licence">Licence</a></li>
+        </ol>
+      </details>
+    </nav>
+    <script>(function(d){if(d&&window.matchMedia('(max-width: 63.99em)').matches)d.open=false;})(document.querySelector('.toc details'));</script>
+
+    <div class="doc-body">
+
+      <section id="pl-webassist">
+        <h2 id="webassist-title">PL_WebAssist: real-time adaptation in Chrome</h2>
+        <p>PL_WebAssist is a Manifest V3 Chrome extension that applies persona-driven adaptations to the page you are viewing. You choose one of the 45 personas, or describe your needs in your own words, and a language model generates CSS and JavaScript changes that are injected into the page.</p>
+        <p>It is an experimental research prototype for researchers and developers. Whether it helps people with disabilities has not been tested, and its changes are written by a language model, so they can fail, hide content or break a page. Do not rely on it for health or safety needs, such as avoiding flashing content. It is not available from the Chrome Web Store; install it from the source code as described below. A small <a href="study.html#pilot">feasibility pilot</a> with ten participants indicated that it can be used on a live website.</p>
+
+        <h3 id="webassist-features">What it does</h3>
+        <ul>
+          <li><strong>Persona selection.</strong> Choose one of the 45 personas from a list grouped by category.</li>
+          <li><strong>Custom instructions.</strong> Describe a need in plain language instead, for example &ldquo;User with chronic fatigue needing minimal interactions and high-contrast prompts&rdquo;.</li>
+          <li><strong>Live adaptation.</strong> The generated CSS and JavaScript are injected into the page. The extension watches the page for changes so that adaptations stay in place on dynamic pages.</li>
+          <li><strong>Explanations.</strong> The Applied Adaptations card shows a short plain-language summary of the CSS changes and of the JavaScript changes the model applied.</li>
+          <li><strong>Evaluation view and report.</strong> An optional evaluation view shows the model&rsquo;s own 0&ndash;100 proxy scores, and an evaluation report covers accessibility, UX impact and missed opportunities. The report can be exported. Like the scores in the <a href="study.html">study</a>, these are the model&rsquo;s own assessments, best used as signals for human review rather than as independent measurements.</li>
+          <li><strong>Cost display.</strong> The side panel shows a running total of the API costs of your requests.</li>
+        </ul>
+        <p>Internally, a background service worker handles the API calls, stored settings and script injection; content scripts change the page; and the side panel holds the controls.</p>
+
+        <div class="shots">
+          <figure class="figure">
+            <img class="frame" src="assets/img/webassist-persona-select.png" width="595" height="793" loading="lazy" decoding="async" alt="Screenshot of the PL_WebAssist side panel. A Select UX Profile drop-down is open, showing persona names grouped under the headings Visual Accessibility, Motor &amp; Navigation Support and Cognitive &amp; Neurodivergent UX, for example Low Vision, Color Blindness, Keyboard-Only Navigator and High Cognitive Load Sensitivity.">
+            <figcaption>Choosing a UX persona from a drop-down list grouped by category. <a href="assets/img/webassist-persona-select.png">Open the persona list screenshot at full size</a>.</figcaption>
+          </figure>
+          <figure class="figure">
+            <img class="frame" src="assets/img/webassist-adaptations.png" width="647" height="755" loading="lazy" decoding="async" alt="Screenshot of the Applied Adaptations card in the side panel. A CSS entry explains dyslexia-friendly typography with the OpenDyslexic font, wider letter and word spacing, taller line height and stronger contrast. A JS entry explains loading the font, a reading guide that follows the mouse cursor, and shortening product descriptions to their first two sentences. The footer shows the running total of API costs and the time of the last update.">
+            <figcaption>Plain-language summaries of the CSS and JavaScript changes the model applied. <a href="assets/img/webassist-adaptations.png">Open the explanations screenshot at full size</a>.</figcaption>
+          </figure>
+          <figure class="figure">
+            <img class="frame" src="assets/img/webassist-report.png" width="666" height="783" loading="lazy" decoding="async" alt="Screenshot of the Evaluation Report card in the side panel, with three short sections headed Accessibility Analysis, UX Impact and Missed Opportunities, and an Export Report button.">
+            <figcaption>The model&rsquo;s evaluation report with accessibility analysis, UX impact and missed opportunities. <a href="assets/img/webassist-report.png">Open the report screenshot at full size</a>.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="webassist-install">
+        <h2 id="webassist-install-title">Install PL_WebAssist from source</h2>
+        <p>You need Google Chrome and an API key from <a href="https://openrouter.ai">OpenRouter</a>.</p>
+        <ol class="steps">
+          <li>
+            <p>Download the <a href="https://github.com/PersonaLayer/PL_WebAssist">PL_WebAssist repository</a> from GitHub, or clone it:</p>
+            <div class="code-block">
+              <div class="code-head">
+                <span class="code-label" id="cb-assist-label">Clone the repository</span>
+                <span class="copy-wrap" hidden><button type="button" class="btn btn-small" data-copy-target="cb-assist" data-copy-status="cb-assist-status" hidden>Copy clone command</button><span class="copy-status" id="cb-assist-status" role="status" aria-live="polite"></span></span>
+              </div>
+              <pre role="region" aria-labelledby="cb-assist-label" tabindex="0"><code id="cb-assist">git clone https://github.com/PersonaLayer/PL_WebAssist.git</code></pre>
+            </div>
+          </li>
+          <li>In Chrome, go to <code>chrome://extensions</code>.</li>
+          <li>Turn on <strong>Developer mode</strong> (top right of the page).</li>
+          <li>Select <strong>Load unpacked</strong> and choose the <code>PL_WebAssist</code> folder, the one that contains <code>manifest.json</code>.</li>
+          <li>Open Chrome&rsquo;s Extensions menu (the puzzle-piece icon in the toolbar), select <strong>PersonaLayer Web Assistant</strong> (pin it to keep it visible), then select <strong>Open Side Panel</strong>.</li>
+          <li>Under <strong>API Configuration</strong>, paste your own OpenRouter API key, select <strong>Save Key</strong>, and choose a model.</li>
+          <li>Choose a persona under <strong>Select UX Profile</strong>, turn on <strong>Enable Adaptation</strong>, and select <strong>Analyze Page</strong>.</li>
+        </ol>
+        <p>The model list is loaded from OpenRouter, and you can choose any model it offers. The study used <code>meta-llama/llama-4-maverick</code>, <code>google/gemini-2.5-flash</code> and <code>anthropic/claude-sonnet-4</code>.</p>
+        <div class="note">
+          <h3 class="note-title">Experimental option</h3>
+          <p>The side panel also offers <strong>Use Chrome Built-in Nano (Experimental)</strong>, which runs Chrome&rsquo;s built-in Gemini Nano model on your own device instead of calling OpenRouter. It requires Chrome 127 or later with built-in AI features enabled, and may not work on every setup.</p>
+        </div>
+      </section>
+
+      <section id="webassist-privacy">
+        <h2 id="webassist-privacy-title">Privacy, costs and permissions</h2>
+        <ul>
+          <li>The extension contains no analytics and does not collect data for the project.</li>
+          <li>When you analyse a page with a cloud model, the extension sends the page address, the persona or your custom description, a screenshot of the visible part of the tab and an excerpt of the page&rsquo;s HTML to OpenRouter, which passes them to the model provider you selected. Their terms and privacy policies apply. Do not use it on pages that show personal, financial or other confidential information.</li>
+          <li>Some adaptations load resources from other sites. For example, the dyslexia-friendly OpenDyslexic font is fetched from the jsDelivr CDN when an adaptation uses it.</li>
+          <li>Your API key is stored in Chrome&rsquo;s sync storage, so Chrome copies it to your Google account if Chrome Sync is turned on.</li>
+          <li>Requests are charged to your OpenRouter account at the rates of the model you choose.</li>
+          <li>To read and change pages, the extension asks for access to all websites, together with the <code>activeTab</code>, <code>scripting</code>, <code>tabs</code>, <code>storage</code> and <code>sidePanel</code> permissions.</li>
+          <li>Generated adaptations can sometimes break a page&rsquo;s layout or functions. In the benchmark study, 44% of expert ratings judged an adaptation a slight or clear improvement, and 16% judged it partially or completely broken.</li>
+        </ul>
+      </section>
+
+      <section id="pl-webeval">
+        <h2 id="webeval-title">PL_WebEval: benchmarking on live websites</h2>
+        <p>PL_WebEval benchmarks AI-generated adaptations across personas, websites and models in a fully automated pipeline. For each test case, it opens a live website in headless Chromium through Playwright, captures the baseline page, asks a language model to generate CSS and JavaScript adaptations for the selected persona, applies them, captures the adapted page, and records the model&rsquo;s <span class="nowrap">self-assessed</span> scores for accessibility, text readability and visual complexity before and after adaptation.</p>
+        <p>The tool is model-agnostic and driven by CSV files, so new models, websites or persona sets can be added without redesigning the pipeline. It handles batches of hundreds of tests, retries failed connections, and keeps checkpoints so that an interrupted run can be resumed. It produced the 270 adaptations of the <a href="study.html">study</a>, which six UX and UI experts then rated without knowing which model made each one.</p>
+        <div class="note">
+          <h3 class="note-title">About the scores</h3>
+          <p>The scores this tool records are self-assessments by the evaluated model. Use them as signals for human review, not as independent accessibility measurements. In the study they did not track blinded expert ratings, which suggests that AI self-scoring should complement, not replace, human evaluation. The same comparison with blinded expert ratings can be used to <a href="study.html#practice">audit any system that scores its own output</a>.</p>
+        </div>
+
+        <h3 id="webeval-how">How it works</h3>
+        <p>A run proceeds in three phases:</p>
+        <ol class="steps">
+          <li><strong>Input processing.</strong> The tool reads the test cases from a CSV file (website, persona, models) and the configuration, such as the number of parallel workers.</li>
+          <li><strong>Execution.</strong> For each test it makes three to five model calls, captures the page (HTML and full-page screenshots), and scores the baseline and adapted page on 0&ndash;100 scales.</li>
+          <li><strong>Output generation.</strong> Results are saved per test and aggregated. The output includes JSON traces, CSV statistics, screenshots, network logs and an HTML report.</li>
+        </ol>
+        <figure class="figure">
+          <img class="frame" src="assets/img/webeval-workflow-800.png" srcset="assets/img/webeval-workflow-800.png 800w, assets/img/webeval-workflow.png 1600w" sizes="(min-width: 64em) 50rem, 100vw" width="800" height="458" loading="lazy" decoding="async" alt="Flow diagram in three stacked bands. Input processing: Raw Input, Parse CSV, Validate, Test Queue. Execution: Execute Test, Capture Data, LLM Analysis. Output generation: Aggregate Results, Statistics, Visualizations, Final Report.">
+          <figcaption>The three phases of the PL_WebEval workflow are input processing, execution and output generation. <a href="assets/img/webeval-workflow.png">Open the workflow diagram at full size</a> (PNG, 1600 pixels wide).</figcaption>
+        </figure>
+        <p>A command-line interface coordinates a web evaluator and a state manager. The evaluator controls the browser through a Playwright Model Context Protocol (MCP) server, calls models through an OpenRouter client, and generates CSS and JavaScript changes from structured persona templates.</p>
+        <p>Resource needs are modest. A run needs about 4 GB of RAM and about 10 MB of storage per test, and each evaluation takes 15 to 60 seconds, with up to five parallel workers.</p>
+      </section>
+
+      <section id="webeval-install">
+        <h2 id="webeval-install-title">Install PL_WebEval</h2>
+        <p>You need Python 3.10 or later, Node.js 18 or later (for the bundled Playwright MCP server), and an API key from <a href="https://openrouter.ai">OpenRouter</a>.</p>
+        <div class="code-block">
+          <div class="code-head">
+            <span class="code-label" id="cb-install-label">Install</span>
+            <span class="copy-wrap" hidden><button type="button" class="btn btn-small" data-copy-target="cb-install" data-copy-status="cb-install-status" hidden>Copy install commands</button><span class="copy-status" id="cb-install-status" role="status" aria-live="polite"></span></span>
+          </div>
+          <pre role="region" aria-labelledby="cb-install-label" tabindex="0"><code id="cb-install">git clone https://github.com/PersonaLayer/PL_WebEval.git
+cd PL_WebEval
+pip install -e .
+pip install mcp
+pl-webeval-setup-mcp
+cp .env.example .env</code></pre>
+        </div>
+        <p><code>pip install mcp</code> adds the Python client for the Model Context Protocol, which the evaluator uses to control the browser; it is not installed with the package. <code>pl-webeval-setup-mcp</code>, a command installed by <code>pip install -e .</code>, installs and builds the bundled Playwright MCP server and installs Chromium. Then open <code>.env</code> and set <code>OPENROUTER_API_KEY</code> to your own key. Never commit this file. In the Windows Command Prompt, use <code>copy .env.example .env</code> instead of <code>cp</code>.</p>
+      </section>
+
+      <section id="webeval-run">
+        <h2 id="webeval-run-title">Run an evaluation</h2>
+        <div class="code-block">
+          <div class="code-head">
+            <span class="code-label" id="cb-run-label">Run</span>
+            <span class="copy-wrap" hidden><button type="button" class="btn btn-small" data-copy-target="cb-run" data-copy-status="cb-run-status" hidden>Copy run command</button><span class="copy-status" id="cb-run-status" role="status" aria-live="polite"></span></span>
+          </div>
+          <pre role="region" aria-labelledby="cb-run-label" tabindex="0"><code id="cb-run">python run_evaluation.py --testcases my_tests.csv --output results/my_run</code></pre>
+        </div>
+        <p>Before a first run, create your own small test-case file, here called <code>my_tests.csv</code>, in the format shown below. Each test makes three to five model calls, which are charged to your OpenRouter account. You are responsible for following the terms of use of every website you list, so test your own pages where possible and keep runs small.</p>
+        <div class="note">
+          <h3 class="note-title">Use it responsibly</h3>
+          <p>Run PL_WebEval only on websites you own or whose terms of use and <code>robots.txt</code> allow automated access. Keep runs small, and do not test pages behind a log-in. Do not use it to get around CAPTCHAs, rate limits or other access controls. Adaptations are applied only to the copy of the page in the tool&rsquo;s own browser. The tool does not send them to the website, and the website itself is not changed.</p>
+        </div>
+        <p>Runs can be resumed. Progress is kept in <code>.test_state.json</code>, so running the same command again continues where it stopped. Add <code>--no-resume</code> to start from the beginning.</p>
+
+        <h3 id="testcase-format">Test-case file</h3>
+        <p>Each row of the test-case CSV file describes one test:</p>
+        <div class="code-block wrap-lines">
+          <div class="code-head">
+            <span class="code-label" id="cb-csv-label">Example row</span>
+          </div>
+          <pre role="region" aria-labelledby="cb-csv-label" tabindex="0"><code>Website,Task Goal,Task Steps,Success Criteria,LLM,Gen LLM,Ux Profile,TestCaseID,Status
+https://example.com,Evaluate homepage UX and accessibility,Load homepage; analyze baseline; apply UX adaptation; analyze adapted,Page loads and analysis completes,google/gemini-2.5-flash,google/gemini-2.5-flash,Low Vision,TC_00451,</code></pre>
+        </div>
+        <dl class="spec">
+          <div>
+            <dt><code>Website</code></dt>
+            <dd>The address of the page to test.</dd>
+          </div>
+          <div>
+            <dt><code>LLM</code>, <code>Gen LLM</code></dt>
+            <dd>OpenRouter model identifiers for analysis and for generating the adaptation. If <code>Gen LLM</code> is empty, the <code>LLM</code> model is used for both. In the study one model did both.</dd>
+          </div>
+          <div>
+            <dt><code>Ux Profile</code></dt>
+            <dd>A persona name that matches an entry in <code>data/ux_profiles.csv</code> (45 personas; the dissertation groups them into eight categories).</dd>
+          </div>
+          <div>
+            <dt><code>TestCaseID</code></dt>
+            <dd>A unique identifier for the test.</dd>
+          </div>
+          <div>
+            <dt><code>Status</code></dt>
+            <dd>Left empty. The tool records the progress of each test here.</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section id="webeval-output">
+        <h2 id="webeval-output-title">Output files</h2>
+        <p>Each run folder contains:</p>
+        <ul class="file-list">
+          <li><code>overall_results.csv</code>, with one row per test case;</li>
+          <li>the summary tables <code>overall_model_stats.csv</code>, <code>overall_profile_stats.csv</code> and <code>overall_run_stats.csv</code>;</li>
+          <li>an HTML report;</li>
+          <li>one sub-folder per test case with the baseline and adapted screenshots and page snapshots.</li>
+        </ul>
+        <p>The repository&rsquo;s <code>scripts/</code> folder holds the analysis scripts used in the study. They combine runs, compute statistics, make side-by-side screenshots for the expert evaluation and build the blinded expert rating form. The benchmark results of all 270 scenarios are openly available in the repository&rsquo;s <a href="https://github.com/PersonaLayer/PL_WebEval/tree/main/study_data"><code>study_data/</code> folder</a>.</p>
+      </section>
+
+      <section id="licence">
+        <h2 id="licence-title">Licence</h2>
+        <p>Both tools are released under the Apache License 2.0. The Playwright MCP server bundled with PL_WebEval keeps its own licence, as described in the repository.</p>
+        <div class="actions">
+          <a class="btn btn-secondary" href="https://github.com/PersonaLayer/PL_WebAssist">PL_WebAssist on GitHub</a>
+          <a class="btn btn-secondary" href="https://github.com/PersonaLayer/PL_WebEval">PL_WebEval on GitHub</a>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <h2>PersonaLayer</h2>
+      <p>An open-source research framework for adapting live web interfaces to UX personas with large language models.</p>
+      <p>To cite PersonaLayer, please use the <a href="about.html#cite">dissertation</a>.</p>
+    </div>
+    <div>
+      <h2>Pages</h2>
+      <ul>
+        <li><a href="personas.html">Personas</a></li>
+        <li><a href="study.html">Study</a></li>
+        <li><a href="tools.html">Tools</a></li>
+        <li><a href="about.html">About &amp; cite</a></li>
+        <li><a href="about.html#publications">Publications</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Source code</h2>
+      <ul>
+        <li><a href="https://github.com/PersonaLayer">PersonaLayer on GitHub</a></li>
+        <li><a href="https://github.com/PersonaLayer/PL_WebAssist">PL_WebAssist repository</a></li>
+        <li><a href="https://github.com/PersonaLayer/PL_WebEval">PL_WebEval repository</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Contact</h2>
+      <p>Emirhan Aksu<br><a href="mailto:emirhan.aksu@rmit.edu.vn">emirhan.aksu@rmit.edu.vn</a></p>
+    </div>
+  </div>
+  <div class="wrap footer-base">
+    <p>Code is released under the Apache License 2.0. Site text and figures &copy; 2025&ndash;2026 Emirhan Aksu. PersonaLayer was developed by Emirhan Aksu and Ali Mert Coygun. This site uses no cookies, analytics or third-party resources.</p>
+  </div>
+</footer>
+</body>
+</html>
