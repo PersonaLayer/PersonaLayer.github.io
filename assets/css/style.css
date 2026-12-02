@@ -1084,6 +1084,10 @@ pre code {
   background: var(--bg);
 }
 
+.section--tint pre {
+  background: var(--bg);
+}
+
 .note > :last-child {
   margin-bottom: 0;
 }

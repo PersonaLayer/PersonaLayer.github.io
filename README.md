@@ -14,7 +14,7 @@ Then open http://127.0.0.1:8770/. The pages also open directly from disk, except
 
 | Path | Content |
 |---|---|
-| `index.html` | What PersonaLayer is, the three parts, the study at a glance, the main finding, scope, authors and citation |
+| `index.html` | What PersonaLayer is, the three parts, the study at a glance, the main finding, scope, authors and citation (with BibTeX) |
 | `personas.html` | The 45 personas with search and category filters, and how the taxonomy was built |
 | `study.html` | Research questions, design, measures, results, what they mean for practice, feasibility pilot, limitations and data availability |
 | `tools.html` | PL_WebAssist and PL_WebEval: what they do, installation, privacy, output |
@@ -44,7 +44,7 @@ If the persona sources change, also run `python scripts/build_venn_svg.py .` and
 
 ## Content rules
 
-- To cite PersonaLayer, please use the [dissertation](https://hanyang.dcollection.net/srch/srchDetail/200001007231?localeParam=en) (Aksu, 2026). The Study page summarizes the design and results of the study, which are reported in full in Chapter 3 of the dissertation. Every number on the site must match that chapter.
+- To cite PersonaLayer, please use the [dissertation](https://hanyang.dcollection.net/srch/srchDetail/200001007231?localeParam=en) (Aksu, 2026). The Study page summarizes the design and results of the study, which are reported in full in Chapter 3 of the dissertation. Every number on the site must match that chapter. The BibTeX entry appears on the Home and About pages and in `llms.txt`; keep the three identical.
 - The models' scores are self-assessments, not accessibility measurements, so report them as what each model said about its own work. The 10-person pilot was a feasibility check and supports no conclusion about differences between models.
 - The benchmark results of all 270 scenarios are openly available in the `study_data` folder of the PL_WebEval repository; the anonymized expert ratings are available from the authors on reasonable request. Keep the data statements on the Study, Home and About pages consistent with this.
 - Keep the site at WCAG 2.2 AA, with one `h1` per page, visible focus, 4.5:1 text contrast, keyboard operation and no horizontal scrolling at 320 px.

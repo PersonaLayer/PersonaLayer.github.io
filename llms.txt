@@ -8,6 +8,18 @@ PersonaLayer was developed by Emirhan Aksu and Ali Mert Coygun as part of Emirha
 
 Aksu, E. (2026). *The use of artificial intelligence in web interface evaluation and adaptation for personalized web experiences* [Ph.D. dissertation]. Hanyang University. https://hanyang.dcollection.net/srch/srchDetail/200001007231
 
+```bibtex
+@phdthesis{aksu2026dissertation,
+  author  = {Aksu, Emirhan},
+  title   = {The Use of Artificial Intelligence in Web Interface Evaluation and Adaptation for Personalized Web Experiences},
+  school  = {Hanyang University},
+  address = {Seoul, Republic of Korea},
+  type    = {{Ph.D.} dissertation},
+  year    = {2026},
+  url     = {https://hanyang.dcollection.net/srch/srchDetail/200001007231}
+}
+```
+
 ## Key facts
 
 - The study benchmarked three large language models (Llama-4-Maverick, Gemini-2.5-Flash and Claude-Sonnet-4, in the versions current in November 2025) on 270 adaptation scenarios: 45 personas × 2 live South Korean e-commerce websites (Kurly.com and LotteON.com) × 3 models, run on 10 November 2025.
