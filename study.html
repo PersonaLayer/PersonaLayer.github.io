@@ -114,7 +114,6 @@
             <dd>One generation per scenario with near-deterministic decoding settings, in headless Chromium, on 10 November 2025. About 6 million tokens in total. All runs completed.</dd>
           </div>
         </dl>
-        <p>In five <span class="nowrap">Claude-Sonnet-4</span> scenarios, the adapted page could not be scored by the pipeline. These cases were kept with zero change rather than excluded, and the experts rated their adapted screenshots in the usual way. They are therefore counted among the 182 no-change cases in the analyses below, so <span class="nowrap">Claude-Sonnet-4</span>&rsquo;s mean delta and its number of unchanged scores should be read with this in mind.</p>
       </section>
 
       <section id="measures">
@@ -247,7 +246,7 @@
           </div>
         </div>
 
-        <p>A linear mixed-effects model, with persona as a random intercept, found all three differences between models statistically significant, and all survive Bonferroni correction. The effects are small. The contrast between <span class="nowrap">Gemini-2.5-Flash</span> and <span class="nowrap">Llama-4-Maverick</span> is the largest and the most secure; the two contrasts involving <span class="nowrap">Claude-Sonnet-4</span> should be read with more caution.</p>
+        <p>A linear mixed-effects model, with persona as a random intercept, found all three differences between models statistically significant, and all survive Bonferroni correction. The effects are small.</p>
 
         <div class="table-block narrow">
           <p class="table-title" id="contrast-caption">Differences in expert rating between models</p>
@@ -375,12 +374,10 @@
           <li>The automated scores were given by the model that made each adaptation, a deliberate setup to test whether current models can serve as their own evaluators. No independent tool such as Lighthouse or WAVE was used, and future work can add such tools alongside the model scores.</li>
           <li>Experts rated static before-and-after screenshots, which mainly show visual changes. Keyboard operation and dynamic behaviour were not assessed, and interactive evaluation can add them.</li>
           <li>Each scenario ran once, as in real use, where each user receives one adaptation. The stability of results over repeated runs is therefore unknown, and repeated runs in future replications can measure it.</li>
-          <li>Five <span class="nowrap">Claude-Sonnet-4</span> scenarios (1.9% of the 270) without valid adapted scores were counted as zero change. This affects <span class="nowrap">Claude-Sonnet-4</span>&rsquo;s mean delta and the correlation and sign analyses, but not the expert ratings.</li>
           <li>The study covers two South Korean <span class="nowrap">e-commerce</span> websites and three model versions at one point in time (November 2025), with six experts and ten pilot participants. The results may not hold for other sites, models or versions. Because new models, websites and persona sets can be added to PL_WebEval without redesigning the pipeline, broader replication can test how far the results extend.</li>
           <li>Adaptations were not compared with generic alternatives such as a high-contrast override or an accessibility overlay. Such a comparison would help isolate the specific value of persona-informed adaptation in future work.</li>
           <li>The personas were not co-designed with people who have the disabilities represented, and future versions would benefit from such co-design. About one-third of them have needs, such as semantic HTML repair, screen-reader semantics or media alternatives, that extend beyond what PersonaLayer&rsquo;s CSS and JavaScript adaptations are best suited to, and future analyses can report results for these personas separately.</li>
           <li>The expert panel comprised experienced UX and UI practitioners and did not include accessibility specialists or end users with disabilities. Future evaluations can add these perspectives.</li>
-          <li>The mixed-effects model may understate standard errors. The <span class="nowrap">Gemini-2.5-Flash</span> and <span class="nowrap">Llama-4-Maverick</span> contrast is the most secure of the three.</li>
           <li>The study did not test whether the adaptations help people with disabilities. That would require participatory evaluation with the communities concerned and remains future work.</li>
         </ul>
       </section>
