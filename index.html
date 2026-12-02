@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PersonaLayer: adapting web interfaces to UX personas</title>
+<title>PersonaLayer: adapting web interfaces to UX personas with LLMs</title>
 <meta name="description" content="Open-source framework that uses large language models to adapt live web interfaces to 45 UX personas, evaluated with 1,620 blinded expert ratings. It includes a benchmarking tool and a Chrome extension.">
 <link rel="canonical" href="https://personalayer.org/">
 <meta name="color-scheme" content="light dark">
@@ -31,28 +31,45 @@
       "@type": "WebSite",
       "name": "PersonaLayer",
       "url": "https://personalayer.org/",
+      "inLanguage": "en",
       "description": "Open-source research framework that uses large language models to adapt live web interfaces to UX personas."
+    },
+    {
+      "@type": "Person",
+      "@id": "https://personalayer.org/#emirhan-aksu",
+      "name": "Emirhan Aksu",
+      "sameAs": "https://orcid.org/0000-0003-1830-1875"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://personalayer.org/#ali-mert-coygun",
+      "name": "Ali Mert Coygun",
+      "sameAs": "https://orcid.org/0009-0009-5717-673X"
     },
     {
       "@type": "SoftwareSourceCode",
       "name": "PL_WebAssist",
       "description": "Manifest V3 Chrome extension that applies persona-driven adaptations to the page being viewed.",
+      "url": "https://personalayer.org/tools.html#pl-webassist",
       "codeRepository": "https://github.com/PersonaLayer/PL_WebAssist",
       "programmingLanguage": "JavaScript",
-      "license": "https://www.apache.org/licenses/LICENSE-2.0"
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "author": [{ "@id": "https://personalayer.org/#emirhan-aksu" }, { "@id": "https://personalayer.org/#ali-mert-coygun" }]
     },
     {
       "@type": "SoftwareSourceCode",
       "name": "PL_WebEval",
       "description": "Python and Playwright tool for benchmarking persona-driven adaptations on live websites.",
+      "url": "https://personalayer.org/tools.html#pl-webeval",
       "codeRepository": "https://github.com/PersonaLayer/PL_WebEval",
       "programmingLanguage": "Python",
-      "license": "https://www.apache.org/licenses/LICENSE-2.0"
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "author": [{ "@id": "https://personalayer.org/#emirhan-aksu" }, { "@id": "https://personalayer.org/#ali-mert-coygun" }]
     },
     {
       "@type": "Thesis",
       "name": "The Use of Artificial Intelligence in Web Interface Evaluation and Adaptation for Personalized Web Experiences",
-      "author": { "@type": "Person", "name": "Emirhan Aksu" },
+      "author": { "@id": "https://personalayer.org/#emirhan-aksu" },
       "datePublished": "2026",
       "inSupportOf": "Ph.D.",
       "sourceOrganization": { "@type": "CollegeOrUniversity", "name": "Hanyang University" },
