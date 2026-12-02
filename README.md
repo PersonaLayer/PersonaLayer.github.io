@@ -20,6 +20,8 @@ Then open http://127.0.0.1:8770/. The pages also open directly from disk, except
 | `tools.html` | PL_WebAssist and PL_WebEval: what they do, installation, privacy, output |
 | `about.html` | People, citation (BibTeX with a copy button), publications, licence, contact, accessibility statement |
 | `404.html` | Not-found page |
+| `llms.txt` | Plain-text summary of the site for AI assistants and AI search ([llmstxt.org](https://llmstxt.org/) format): key facts, notes for accurate summaries, and links to the pages, data and code |
+| `636838c9e798113dcb610d8ff8f09398.txt` | IndexNow key file, which lets the site notify Bing and other IndexNow search engines of changed pages |
 | `assets/css/style.css` | All styles; colour tokens on `:root` with a dark-mode variant |
 | `assets/js/main.js` | Progressive enhancements: mobile menu, persona filters, copy buttons, tab stops only on scroll areas that actually scroll |
 | `assets/img/` | Figures (flattened onto white) and the Open Graph image. The model-ranking figure (`index.html`, `study.html`) and the persona-origins Venn diagram (`personas.html`) are drawn in HTML and inline SVG, not as images |
@@ -54,6 +56,12 @@ GitHub Pages serves this repository (PersonaLayer/PersonaLayer.github.io) at htt
 ## Search engines
 
 Every page has its own title, description, canonical URL and Open Graph tags. Structured data (JSON-LD) is in the `<head>` of three pages: `index.html` describes the website, the two tools, the authors (with their ORCID iDs) and the dissertation, and `personas.html` and `study.html` describe the persona list and the benchmark results as datasets for Google Dataset Search. Keep their wording and numbers in step with the page text and the data statements above. `sitemap.xml` lists the five pages; update its `lastmod` dates when pages change.
+
+`llms.txt` restates the main facts for AI assistants and AI search tools, so it follows the same rule: every statement and number must also be on the pages. `robots.txt` allows all crawlers, including AI crawlers such as GPTBot, OAI-SearchBot, ClaudeBot and PerplexityBot. After changing pages, notify Bing and the other IndexNow search engines by opening this address, with the changed page in `url`:
+
+```
+https://api.indexnow.org/indexnow?url=https://personalayer.org/study.html&key=636838c9e798113dcb610d8ff8f09398
+```
 
 ## Licence
 

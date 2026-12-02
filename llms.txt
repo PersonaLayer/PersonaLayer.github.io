@@ -1,0 +1,39 @@
+# PersonaLayer
+
+> PersonaLayer is an open-source research framework that uses large language models to adapt live web interfaces to people's perceptual, cognitive, motor and situational needs. It brings together a taxonomy of 45 UX personas, a tool for benchmarking these adaptations at scale (PL_WebEval) and a Chrome extension for trying them on live pages (PL_WebAssist).
+
+A persona describes a need, such as low vision or sensitivity to motion. A language model reads the persona and the page, then writes CSS and JavaScript that the browser applies to the rendered page. The website itself is not changed, and other visitors see it as usual.
+
+PersonaLayer was developed by Emirhan Aksu and Ali Mert Coygun as part of Emirhan Aksu's doctoral research at Hanyang University, supervised by Jieun Han. To cite PersonaLayer, please use the dissertation:
+
+Aksu, E. (2026). *The use of artificial intelligence in web interface evaluation and adaptation for personalized web experiences* [Ph.D. dissertation]. Hanyang University. https://hanyang.dcollection.net/srch/srchDetail/200001007231
+
+## Key facts
+
+- The study benchmarked three large language models (Llama-4-Maverick, Gemini-2.5-Flash and Claude-Sonnet-4, in the versions current in November 2025) on 270 adaptation scenarios: 45 personas × 2 live South Korean e-commerce websites (Kurly.com and LotteON.com) × 3 models, run on 10 November 2025.
+- Six UX and UI experts with 5 to 18 years of experience rated every adaptation without knowing which model had made it: 270 adaptations × 6 experts = 1,620 blinded ratings. The reliability of the mean expert rating was excellent (ICC(A,k) = 0.909, 95% CI [0.89, 0.92]).
+- Main finding: the models' self-assessed scores did not track the expert ratings. The correlation between the change in the self-assessed accessibility score (as a percentage of its baseline) and the mean expert rating was near zero (r = −0.027, p = 0.66), and the two rankings disagreed: Llama-4-Maverick was first by its own scores and last by expert ratings. The finding suggests that AI self-scoring should complement, not replace, human evaluation.
+- To the authors' knowledge, the study is among the first to quantify the gap between AI self-assessed and expert-rated adaptation quality in a web adaptation context.
+- The persona being adapted explained more of the variation in expert ratings than the choice of model.
+- The comparison is a reusable audit method: any system that scores its own output can be audited by pairing each self-assessed score with blinded expert ratings of the same case and comparing the two by correlation and by sign agreement.
+
+## Notes for accurate summaries
+
+- The models' scores are self-assessments, recording what each model said about its own work. They are not independent accessibility measurements; no tool such as Lighthouse or WAVE was used.
+- The 10-person pilot of PL_WebAssist was a feasibility check, not a confirmatory test, so it supports no conclusion about differences between models or about effectiveness for users.
+- PersonaLayer is a research benchmark. Whether the adaptations help people with disabilities was outside the study's scope; testing this requires participatory evaluation with the communities concerned, which is a direction for future work.
+
+## Pages
+
+- [Home](https://personalayer.org/): what PersonaLayer is, its three parts, the study at a glance and the main finding
+- [The 45 UX personas](https://personalayer.org/personas.html): all 45 personas in eight categories, with descriptions and recommended actions, and how the taxonomy was built
+- [The study](https://personalayer.org/study.html): research questions, design, measures, results, what they mean for practice, feasibility pilot, limitations and data availability
+- [Tools](https://personalayer.org/tools.html): PL_WebAssist and PL_WebEval, with installation, privacy and output
+- [About and citation](https://personalayer.org/about.html): people, citation with BibTeX, publications, licence and contact
+
+## Data and code
+
+- [Persona list as CSV](https://personalayer.org/data/personas.csv) and [persona data as JSON](https://personalayer.org/data/personas.json): ID, name, category, description and recommended actions of each persona
+- [Benchmark results of all 270 scenarios](https://github.com/PersonaLayer/PL_WebEval/tree/main/study_data), a CSV file in the PL_WebEval repository. The anonymized expert ratings are available from the authors on reasonable request.
+- [PL_WebEval](https://github.com/PersonaLayer/PL_WebEval): Python and Playwright tool for benchmarking persona-driven adaptations on live websites, under the Apache License 2.0
+- [PL_WebAssist](https://github.com/PersonaLayer/PL_WebAssist): Manifest V3 Chrome extension that applies persona-driven adaptations to the page being viewed, under the Apache License 2.0
